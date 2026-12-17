@@ -3,491 +3,339 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vansh Malik · Portfolio</title>
-<meta name="description" content="Vansh Malik. Founder and CEO of Momentum AI, CMO at Sentix Security, Co-Founder of Creator's Crew. Mechanical Engineering at Delhi Technological University.">
+<title>Vansh Malik · Founder, Marketer, Engineer</title>
+<meta name="description" content="Vansh Malik. Founder and CEO of Momentum AI, CMO at Sentix Security, Co-Founder of Creator's Crew. Case Union 4.0 national winner, Smart India Hackathon 2026 finalist. Mechanical Engineering at Delhi Technological University.">
+<meta property="og:title" content="Vansh Malik · Founder, Marketer, Engineer">
+<meta property="og:description" content="Founder of Momentum AI. National case competition winner. SIH 2026 finalist. DTU.">
+<meta property="og:image" content="img/wins/case-union-frame.jpg">
+<meta name="theme-color" content="#05060d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23f1f2ff'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%2305060d'%3EVM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-/* VOICE: poised and quietly confident, a founder's monograph written under a night sky.
-   IDEA: a star atlas of a young career; every role is a star, every story a framed chapter in the atlas.
-   PICTURE: an arched portrait inside a constellation, under an aurora and a field of stars.
-   COLOUR and TYPE: deep indigo night, white, luminous periwinkle, one hue per kind of story; Instrument Serif with Inter.
-   LAYOUT: cosmic hero, logo band, airy alternating pages, a dark honours wall, and a framed story panel for every role. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0c1f);--ink:light-dark(#12142b,#eef0ff);--mute:light-dark(#5d6078,#a3a7c6);--line:light-dark(#e3e4ee,#232744);--acc:light-dark(#3341d6,#9aa6ff);--soft:light-dark(#f5f6fb,#11142c);--card:light-dark(#fff,#0f1229);--night:#070919}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
-a{color:inherit}button{font:inherit;color:inherit}
-.band{padding:clamp(64px,9vw,128px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.lab{font-size:14px;color:var(--acc);font-weight:500;margin-bottom:16px;display:flex;align-items:center;gap:12px}.lab::before{content:"";width:28px;height:1px;background:currentColor}
-.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,56px)}.sh h2{font-size:clamp(40px,5.4vw,68px)}.sh p{margin:0;color:var(--mute);max-width:44ch}
-.logo{width:52px;height:52px;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;flex:none}.logo img{width:100%;height:100%;object-fit:contain}.logo span{font-family:"Instrument Serif",serif;font-size:22px;color:#3341d6;letter-spacing:-.02em}
-.scroll{overflow-x:auto;scrollbar-width:none}.scroll a{flex:none}html{scroll-padding-top:24px;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) 28px;overflow:hidden;isolation:isolate}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.aur{position:absolute;inset:-30% -20% auto;height:90%;z-index:-3;background:radial-gradient(40% 50% at 25% 45%,rgba(90,110,255,.38),transparent 70%),radial-gradient(35% 45% at 75% 35%,rgba(180,120,255,.28),transparent 70%),radial-gradient(30% 40% at 55% 70%,rgba(80,220,210,.16),transparent 70%);filter:blur(40px);animation:aur 20s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate(8%,6%) scale(1.15) rotate(6deg)}}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end;max-width:var(--max);margin:0 auto;width:100%}
+.kick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.kick span{border:1px solid var(--line2);border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.03);backdrop-filter:blur(8px)}
+.kick span b{color:var(--lime);font-weight:500}
+.name{font:900 clamp(76px,15vw,250px)/.8 var(--display);letter-spacing:-.07em;margin:0;text-transform:uppercase}
+.name .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.name .ln:nth-child(2){padding-left:clamp(40px,9vw,170px)}
+.name .ch{display:inline-block;transform:translateY(105%);transition:transform 1.3s var(--ease)}
+.ready .name .ch{transform:none}
+.name .ln:nth-child(2) .ch{background:linear-gradient(100deg,#fff 0%,var(--acc) 35%,var(--acc2) 65%,#ffb6d9 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:300% 100%;background-attachment:fixed}
+.name i.s{font-size:.42em;letter-spacing:-.02em;text-transform:none;vertical-align:.95em;margin-left:.15em;color:var(--lime);display:inline-block;opacity:0;transform:rotate(-12deg) scale(.6);transition:all 1s var(--ease) 1s}
+.ready .name i.s{opacity:1;transform:rotate(-8deg)}
+.lede{font-size:clamp(18px,1.5vw,21px);line-height:1.5;color:#cdd0f0;max-width:46ch;margin:26px 0 30px}
+.lede b{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.portrait{position:relative;width:clamp(230px,24vw,360px);aspect-ratio:3/4;margin-bottom:10px}
+.portrait .arch{position:absolute;inset:0;border-radius:999px 999px 26px 26px;overflow:hidden;box-shadow:0 0 0 1px rgba(170,179,255,.35),0 0 120px -20px rgba(120,140,255,.7),0 40px 80px -20px rgba(0,0,0,.7);clip-path:inset(100% 0 0 0 round 999px 999px 26px 26px);transition:clip-path 1.6s var(--ease2) .3s}
+.ready .portrait .arch{clip-path:inset(0 0 0 0 round 999px 999px 26px 26px)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.2);transition:transform 2s var(--ease) .3s}
+.ready .portrait img{transform:scale(1)}
+.portrait .arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,50,160,.25),transparent 35%,transparent 60%,rgba(5,6,13,.65))}
+.badge-r{position:absolute;left:-58px;top:-40px;width:132px;height:132px;z-index:3}
+.badge-r svg{width:100%;height:100%;animation:spin 18s linear infinite}
+.badge-r b{position:absolute;inset:0;display:grid;place-items:center;font-size:28px;color:var(--lime)}
+.chipf{position:absolute;z-index:3;background:rgba(10,12,30,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:12px 16px;box-shadow:0 20px 50px -16px rgba(0,0,0,.6);animation:float 6s ease-in-out infinite;text-decoration:none}
+.chipf b{display:block;font:800 26px/1 var(--display);letter-spacing:-.04em}.chipf small{display:block;color:var(--mute);font-size:12.5px;margin-top:4px;white-space:nowrap}
+.chipf.c1{right:-34px;top:16%}.chipf.c2{left:-70px;bottom:22%;animation-delay:-2s}.chipf.c3{right:-20px;bottom:-14px;animation-delay:-4s;background:var(--lime);color:#05060d;border:0}.chipf.c3 small{color:#2a2f10}
+@keyframes float{50%{transform:translateY(-12px)}}
+.hfoot{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:var(--max);margin:56px auto 0;width:100%;padding-top:20px;border-top:1px solid var(--line);color:var(--mute)}
+.hfoot .sc{display:flex;align-items:center;gap:12px}.hfoot .sc i{width:1px;height:34px;background:linear-gradient(var(--lime),transparent);animation:sc 2s ease-in-out infinite;transform-origin:top}
+@keyframes sc{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.rot{display:inline-grid;height:1.4em;overflow:hidden;vertical-align:bottom}.rot span{grid-area:1/1;animation:rot 12s infinite;opacity:0;transform:translateY(100%)}
+.rot span:nth-child(2){animation-delay:3s}.rot span:nth-child(3){animation-delay:6s}.rot span:nth-child(4){animation-delay:9s}
+@keyframes rot{0%,2%{opacity:0;transform:translateY(100%)}5%,22%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(-100%)}}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}.portrait{order:-1;justify-self:center;width:min(62vw,300px);margin:10px 0 30px}.chipf.c2{left:-40px}.chipf.c1{right:-26px}.badge-r{left:-34px;top:-26px;width:100px;height:100px}.hfoot .hide-m{display:none}}
 
-<style>
-.hero{background:radial-gradient(110% 80% at 75% 35%,#2a3590 0%,#151a4a 35%,var(--night) 72%);color:#eef0ff;position:relative;overflow:hidden;isolation:isolate}
-.sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.aur{position:absolute;inset:-20% -10% auto;height:70%;z-index:-1;background:radial-gradient(40% 50% at 30% 50%,rgba(120,140,255,.28),transparent 70%),radial-gradient(35% 45% at 70% 40%,rgba(170,120,255,.22),transparent 70%),radial-gradient(30% 40% at 50% 60%,rgba(90,210,200,.14),transparent 70%);filter:blur(30px);animation:aur 24s ease-in-out infinite alternate}
-@keyframes aur{to{transform:translateX(6%) translateY(4%) scale(1.08)}}
-.tw{animation:tw 4s ease-in-out infinite alternate}@keyframes tw{from{opacity:.15}}
-.nav{display:flex;align-items:center;gap:24px;max-width:1240px;margin:0 auto;padding:22px max(5vw,16px) 0}
-.nav .mk{font-family:"Instrument Serif",serif;font-size:26px;margin-right:auto;white-space:nowrap}
-.nav nav{display:flex;gap:24px}.nav nav a{text-decoration:none;font-size:14.5px;color:#c9cdf0;padding:10px 0;white-space:nowrap}.nav nav a:hover,.nav nav a:focus-visible{color:#fff}
-.hg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,80px);align-items:center;max-width:1240px;margin:0 auto;padding:clamp(40px,7vw,96px) max(5vw,16px) clamp(72px,9vw,128px)}
-.kick{font-size:14.5px;color:#aab3ff;margin-bottom:22px;display:flex;align-items:center;gap:12px}.kick::before{content:"";width:36px;height:1px;background:#aab3ff}
-.hero h1{font-size:clamp(66px,10.5vw,148px);line-height:.88;letter-spacing:-.015em;text-shadow:0 0 60px rgba(150,165,255,.35)}.hero h1 i{background:linear-gradient(100deg,#c8ceff,#9aa6ff 40%,#d6b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{font-size:clamp(18px,1.7vw,21px);line-height:1.55;color:#d3d6f5;max-width:38ch;margin:28px 0 36px}
-.cta{display:flex;flex-wrap:wrap;gap:14px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:500;font-size:15.5px;text-decoration:none;cursor:pointer;border:0;transition:transform .2s,background .2s,box-shadow .2s}
-.btn.p{background:#fff;color:#12142b;box-shadow:0 0 0 0 rgba(170,179,255,.5)}.btn.p:hover{transform:translateY(-2px);box-shadow:0 10px 40px -6px rgba(170,179,255,.7)}
-.btn.g{border:1px solid rgba(255,255,255,.35);color:#fff;background:none}.btn.g:hover{background:rgba(255,255,255,.08)}
-.btn:focus-visible{outline:2px solid #aab3ff;outline-offset:3px}
-.art{position:relative;aspect-ratio:4/5;max-width:440px;width:100%;justify-self:center}
-.art svg{position:absolute;inset:-16%;width:132%;height:132%;overflow:visible}
-.arch{position:absolute;inset:6% 10%;border-radius:999px 999px 18px 18px;overflow:hidden;background:linear-gradient(160deg,#4553cf 0%,#1b2163 55%,#0f1236 100%);box-shadow:0 0 0 1px rgba(170,179,255,.35),0 0 80px -10px rgba(120,140,255,.55),0 40px 80px -20px rgba(0,0,0,.6);display:grid;place-items:center}
-.arch::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 28%,rgba(190,198,255,.5),transparent 70%)}
-.arch span{position:relative;font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(88px,11vw,148px);color:#fff}
-.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%}
-.arch::before{z-index:1;opacity:.35;mix-blend-mode:screen}.arch::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,26,80,.25),transparent 30%,transparent 70%,rgba(10,12,40,.55));pointer-events:none}
-.fl{position:absolute;background:rgba(255,255,255,.09);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:14px 18px;color:#fff;box-shadow:0 20px 40px -16px rgba(0,0,0,.5)}
-.fl b{font-family:"Instrument Serif",serif;font-weight:400;font-size:36px;line-height:1;display:block;white-space:nowrap}.fl small{font-size:13px;color:#d3d6f5;display:block;max-width:17ch;line-height:1.35;margin-top:4px}
-.f1{left:-10%;bottom:16%}.f2{right:-10%;top:12%}.f3{right:-4%;bottom:-3%}
-.scrollhint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:12.5px;color:#9aa0cc;display:flex;flex-direction:column;align-items:center;gap:6px}.scrollhint::after{content:"";width:1px;height:28px;background:linear-gradient(#9aa0cc,transparent)}
-@media(max-width:860px){.hg{grid-template-columns:1fr}.art{max-width:340px;margin-top:8px}.scrollhint{display:none}.fl{padding:10px 12px;border-radius:12px}.fl b{font-size:26px}.fl small{font-size:11.5px;max-width:14ch}.f2{right:-8%;top:auto;bottom:34%}.f1{left:-8%;bottom:6%}.f3{display:none}}
-@media(max-width:640px){.nav{flex-wrap:wrap;gap:0 20px}.nav .mk{width:100%}}
-</style>
-<header class="hero">
-  <svg class="sky" id="sky" aria-hidden="true"></svg><div class="aur" aria-hidden="true"></div>
-  <div class="nav"><span class="mk">Vansh Malik</span>
-    <nav class="scroll" aria-label="Sections"><a href="#about">About</a><a href="#ventures">Ventures</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#leadership">Leadership</a><a href="#recognition">Recognition</a><a href="#contact">Contact</a></nav>
-  </div>
-  <div class="hg">
-    <div>
-      <div class="kick">Founder · Marketer · Engineer · New Delhi</div>
-      <h1>Vansh<br><i>Malik</i></h1>
-      <p class="lede">Founder and CEO of Momentum AI, CMO at Sentix Security and Co-Founder of Creator's Crew. Scaling AI voice, cybersecurity and creator growth while studying engineering at DTU.</p>
-      <div class="cta"><a class="btn p" href="#ventures">Explore the stories</a><a class="btn g" href="#contact">Get in touch</a></div>
-    </div>
-    <div class="art" aria-hidden="true">
-      <svg viewBox="0 0 200 200" fill="none">
-        <circle cx="100" cy="100" r="96" stroke="rgba(170,179,255,.18)" stroke-width=".35"/>
-        <circle cx="100" cy="100" r="84" stroke="rgba(170,179,255,.14)" stroke-width=".35" stroke-dasharray="1 3"/>
-        <path d="M18 34 L46 18 L84 6 M150 10 L178 40 L194 86 M8 120 L20 160 L52 190 M190 130 L172 172 L140 194" stroke="rgba(200,206,255,.35)" stroke-width=".35"/>
-        <g fill="#dfe3ff"><circle cx="18" cy="34" r="1.4"/><circle cx="46" cy="18" r="1"/><circle class="tw" cx="84" cy="6" r="1.8"/><circle cx="150" cy="10" r="1.2"/><circle class="tw" cx="178" cy="40" r="1.6"/><circle cx="194" cy="86" r="1"/><circle cx="8" cy="120" r="1.2"/><circle class="tw" cx="20" cy="160" r="1.6"/><circle cx="52" cy="190" r="1"/><circle cx="190" cy="130" r="1.1"/><circle class="tw" cx="172" cy="172" r="1.7"/><circle cx="140" cy="194" r="1"/></g>
-      </svg>
-      <div class="arch" id="photo"><img src="img/portrait.jpg" alt="Vansh Malik" fetchpriority="high"></div>
-      <div class="fl f2"><b>145×</b><small>audience growth delivered for a client</small></div>
-      <div class="fl f1"><b>SIH '26</b><small>Smart India Hackathon finalist</small></div>
-      <div class="fl f3"><b>12K+</b><small>followers on LinkedIn</small></div>
-    </div>
-  </div>
-  <div class="scrollhint">Scroll</div>
-</header>
+/* logos */
+.logos{padding:30px 0;border-bottom:1px solid var(--line)}
+.logos .tr{gap:48px;padding-right:48px;align-items:center}
+.logos .it{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--mute);white-space:nowrap;transition:color .3s}
+.logos .it:hover{color:var(--ink)}.logos .logo{width:40px;height:40px;border-radius:11px}
 
-<style>
-.strip{border-bottom:1px solid var(--line);padding:28px 0;overflow:hidden;background:var(--bg)}
-.strip p{text-align:center;margin:0 0 18px;font-size:13.5px;color:var(--mute)}
-.mq{display:flex;gap:44px;width:max-content;animation:mq 60s linear infinite}.strip:hover .mq{animation-play-state:paused}
-.mq button{display:flex;align-items:center;gap:12px;white-space:nowrap;font-weight:500;font-size:15px;color:var(--mute);background:none;border:0;cursor:pointer;padding:0}
-.mq button:hover{color:var(--ink)}.mq .logo{width:40px;height:40px;border-radius:10px}
-@keyframes mq{to{transform:translateX(-50%)}}
-</style>
-<div class="strip" aria-label="Organisations I have worked with"><p>Organisations I've built with, worked for and led</p><div class="mq" id="mq"></div></div>
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,110px);align-items:start}
+.about .ph2{position:sticky;top:110px}
+.about .ph2 .clip{border-radius:220px 220px 26px 26px;overflow:hidden;aspect-ratio:3/4}
+.about .ph2 img{width:100%;height:100%;object-fit:cover}
+.about .ph2 figcaption{margin-top:14px;color:var(--mute)}
+.big-q{font:700 clamp(30px,3.6vw,54px)/1.1 var(--display);letter-spacing:-.035em;margin:0 0 40px}
+.big-q .wd{opacity:.14;transition:opacity .3s}
+.big-q .wd.lit{opacity:1}
+.big-q i.s{font-weight:400}
+.about p.body{color:var(--mute);font-size:17.5px;max-width:60ch;margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:44px}
+.stats div{padding:28px 18px 26px 0;border-bottom:1px solid var(--line)}
+.stats b{display:block;font:800 clamp(48px,5.4vw,84px)/.9 var(--display);letter-spacing:-.06em}
+.stats div:nth-child(4) b,.stats div:nth-child(5) b{color:var(--lime)}
+.stats span{display:block;color:var(--mute);font-size:14px;margin-top:10px;max-width:20ch}
+@media(max-width:900px){.about{grid-template-columns:1fr}.about .ph2{position:relative;top:0;max-width:360px}.stats{grid-template-columns:1fr 1fr}}
 
-<style>
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(32px,6vw,96px)}
-.about h2{font-size:clamp(38px,4.6vw,58px)}
-.ph{margin:36px 0 0;max-height:560px;position:relative;border-radius:200px 200px 24px 24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(20,30,100,.45);max-width:380px}.ph img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%}.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;font-size:13.5px;color:#fff;background:linear-gradient(transparent,rgba(8,10,30,.8))}
-@media(max-width:820px){.ph{max-width:340px}}
-.about p{margin:0 0 18px;color:var(--mute);font-size:17px;max-width:62ch}.about p:first-child{color:var(--ink);font-size:clamp(19px,1.8vw,22px);line-height:1.55}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin-top:40px;border-top:1px solid var(--line)}
-.stats div{padding:26px 20px 18px 0;border-bottom:1px solid var(--line)}.stats b{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(46px,5vw,66px);line-height:1;display:block;white-space:nowrap}.stats span{color:var(--mute);font-size:14.5px;display:block;margin-top:8px;max-width:22ch}
-@media(max-width:820px){.about{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;row-gap:14px}}
-</style>
-<section class="band" id="about"><div class="wrap">
-  <div class="about">
-    <div><div class="lab">About</div><h2>Strategy, marketing and automation, <i>in one person.</i></h2><figure class="ph"><img src="img/google-tall.jpg" alt="Vansh Malik at the Google office in Gurgaon" loading="lazy"><figcaption>At the Google office, Gurgaon · Google Student Ambassador Program 2026</figcaption></figure></div>
-    <div>
-      <p>I'm a Mechanical Engineering student at Delhi Technological University who builds companies alongside the degree. My work brings together market research, financial modelling, brand strategy and AI workflow automation.</p>
-      <p>At Momentum AI I build autonomous voice agents for premium brands. I lead marketing at Sentix Security, an AI security analyst for startups, and I'm co-founding Creator's Crew. On campus I co-lead E-Cell DTU, head strategy and research at ASSETS, and have worked with DTU Consulting Group. I'm also a Commonwealth Policy and Diplomacy Fellow, and I'm open to on-site and hybrid roles in New Delhi.</p>
-      <div class="stats">
-    <div><b>3</b><span>ventures I currently build or lead</span></div>
-    <div><b>15+</b><span>internships and roles since 2025</span></div>
-    <div><b>500+</b><span>students brought onto AI tools at DTU</span></div>
-    <div><b>6</b><span>case, product and M&amp;A competition podiums</span></div>
-      </div>
-  </div>
-</div>
-</div></section>
+/* doors */
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.door{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(440px,48vw,620px);border-radius:30px;overflow:hidden;text-decoration:none;padding:28px;isolation:isolate;border:1px solid var(--line);transition:flex .8s var(--ease)}
+.door .bgi{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.door .bgi img{position:absolute;width:62%;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);transition:transform 1s var(--ease)}
+.door .bgi img:nth-child(1){right:-8%;top:16%;transform:rotate(8deg)}
+.door .bgi img:nth-child(2){left:-10%;top:34%;transform:rotate(-7deg)}
+.door .bgi img:nth-child(3){right:10%;top:46%;transform:rotate(3deg)}
+.door:hover .bgi img:nth-child(1){transform:rotate(14deg) translate(-4%,-6%) scale(1.05)}
+.door:hover .bgi img:nth-child(2){transform:rotate(-13deg) translate(6%,-4%) scale(1.05)}
+.door:hover .bgi img:nth-child(3){transform:rotate(-2deg) translateY(-8%) scale(1.08)}
+.door::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,6,13,.85) 0%,rgba(5,6,13,.15) 40%,rgba(5,6,13,.25) 60%,rgba(5,6,13,.95) 100%)}
+.door .top{display:flex;justify-content:space-between;align-items:center}
+.door .num{font:800 clamp(80px,9vw,140px)/.8 var(--display);letter-spacing:-.07em}
+.door h3{font-size:clamp(40px,4.6vw,72px);margin:6px 0 12px}
+.door p{margin:0;color:#c9cbe6;max-width:28ch}
+.door .go{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#05060d;font-size:22px;transition:transform .6s var(--ease),background .3s}
+.door:hover .go{transform:rotate(-45deg);background:var(--lime)}
+.door.d1{background:radial-gradient(90% 70% at 0% 100%,#3a2a8a,#0d0f24)}.door.d2{background:radial-gradient(90% 70% at 100% 100%,#4a5a00,#0d0f24)}.door.d3{background:radial-gradient(90% 70% at 50% 100%,#0f4a52,#0d0f24)}
+.door.d2 .num{color:var(--lime)}
+@media(max-width:900px){.doors{grid-template-columns:1fr}.door{min-height:420px}}
 
-<style>
-.vs{background:var(--soft)}
-.vg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}.vside{display:grid;gap:20px}
-.tile{position:relative;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:12px;cursor:pointer;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
-.tile::after{content:"";position:absolute;inset:auto -40% -60% auto;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(var(--k,#9aa6ff),transparent 65%);opacity:0;transition:opacity .4s;pointer-events:none}
-.tile:hover{transform:translateY(-4px);box-shadow:0 28px 56px -30px rgba(30,40,120,.45);border-color:var(--k,var(--acc))}.tile:hover::after{opacity:.18}
-.tile:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.tile .top{display:flex;align-items:center;gap:14px}
-.tile .meta{font-size:13.5px;color:var(--mute);line-height:1.4}.tile .meta em{font-style:normal;color:var(--acc);font-weight:500;display:block}
-.tile h3{font-size:clamp(30px,3vw,40px)}.tile p{margin:0;color:var(--mute)}
-.more{margin-top:auto;padding-top:8px;font-size:14px;font-weight:500;color:var(--acc)}
-.tile.hero2{background:radial-gradient(90% 70% at 100% 0%,#3a46b8,transparent 60%),linear-gradient(165deg,#1b2163,#0b0e2c);color:#eef0ff;border:0}
-.tile.hero2 p,.tile.hero2 .meta{color:#c5c9ee}.tile.hero2 .meta em,.tile.hero2 .more{color:#aab3ff}.tile.hero2 h3{font-size:clamp(42px,4.6vw,62px)}
-.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0}
-.kp div{border-top:1px solid rgba(255,255,255,.18);padding-top:12px}.kp b{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(30px,3vw,40px);display:block;line-height:1;white-space:nowrap}.kp span{font-size:13px;color:#c5c9ee;line-height:1.35;display:block;margin-top:6px}
-@media(max-width:860px){.vg{grid-template-columns:1fr}}
-</style>
-<section class="band vs" id="ventures"><div class="wrap">
-  <div class="sh"><div><div class="lab">Ventures</div><h2>What I'm building</h2></div><p>Companies I've founded or whose growth I lead. Open any of them for the full story.</p></div>
-  <div class="vg">
-    <button class="tile hero2" data-s="momentum" type="button" style="--k:#8f9cff">
-      <div class="top"><div class="logo"><img src="logos/momentum.png" alt=""></div><div class="meta"><em>Founder and CEO</em>May 2026 to present</div></div>
-      <h3>Momentum AI</h3>
-      <p>Autonomous voice agents for high-AOV D2C brands and premium real estate firms, turning delayed response times into immediate revenue.</p>
-      <div class="kp"><div><b>145×</b><span>audience growth for a client</span></div><div><b>₹25K</b><span>revenue in the first 60 days</span></div><div><b>+35%</b><span>daily throughput for Andaaz Fashion</span></div></div>
-      <span class="more">Read the story →</span>
-    </button>
-    <div class="vside" id="vside"></div>
-  </div>
-</div></section>
+/* ventures */
+.vg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}.vside{display:grid;gap:14px}
+.card{position:relative;text-align:left;width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:14px;overflow:hidden;transition:border-color .4s;isolation:isolate}
+.card::after{content:"";position:absolute;inset:auto -30% -70% auto;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(var(--k,#9aa6ff),transparent 65%);opacity:0;transition:opacity .5s;z-index:-1}
+.card:hover{border-color:var(--k,var(--acc))}.card:hover::after{opacity:.22}
+.card .top{display:flex;align-items:center;gap:14px}
+.card .meta{font-size:13.5px;color:var(--mute);line-height:1.4}.card .meta em{font-style:normal;color:var(--k,var(--acc));font-weight:600;display:block}
+.card h3{font-size:clamp(30px,3vw,44px)}
+.card p{margin:0;color:var(--mute)}
+.card .more{margin-top:auto;padding-top:8px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:10px}
+.card .more::after{content:"→";transition:transform .4s var(--ease)}.card:hover .more::after{transform:translateX(6px)}
+.card.hx{background:radial-gradient(90% 70% at 100% 0%,#4352d6,transparent 60%),linear-gradient(165deg,#1b2163,#090b22);border:0}
+.card.hx h3{font-size:clamp(52px,6vw,92px)}.card.hx p{color:#c9cdf0;font-size:17px;max-width:44ch}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.kp div{border-top:1px solid rgba(255,255,255,.2);padding-top:14px}.kp b{display:block;font:800 clamp(34px,3.6vw,52px)/1 var(--display);letter-spacing:-.05em}.kp span{display:block;font-size:13px;color:#c5c9ee;margin-top:6px}
+@media(max-width:900px){.vg{grid-template-columns:1fr}}
 
-<style>
-.xl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.xl button{position:relative;width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) auto 28px;gap:20px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:22px 12px;cursor:pointer;transition:background .25s}
-.xl button::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:3px;border-radius:3px;background:var(--k);transform:scaleY(0);transition:transform .25s}
-.xl button:hover{background:var(--soft)}.xl button:hover::before{transform:none}.xl button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
-.xl h3{font-size:clamp(24px,2.4vw,30px)}.xl .r{color:var(--mute);font-size:15px;margin-top:2px}
-.xl .d{font-size:14px;color:var(--mute);white-space:nowrap;text-align:right}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--mute);margin-bottom:4px}.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--k)}
-.xl .ar{font-size:20px;color:var(--acc);transition:transform .2s}.xl button:hover .ar{transform:translateX(4px)}
-.filt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.filt button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14.5px}
-.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-@media(max-width:640px){.xl button{grid-template-columns:44px minmax(0,1fr) 20px;gap:14px}.xl .logo{width:44px;height:44px}.xl .d{grid-column:2;grid-row:2;text-align:left}.xl .ar{grid-column:3;grid-row:1/3}}
-</style>
-<section class="band" id="experience"><div class="wrap">
-  <div class="sh"><div><div class="lab">Experience</div><h2>Internships and roles</h2></div><p>Marketing, research, consulting and product roles since 2025. Every one is a story; tap to open it.</p></div>
-  <div class="filt" id="filt" role="group" aria-label="Filter experience"></div>
-  <ul class="xl" id="xl"></ul>
-</div></section>
-
-<style>
-.pj{background:var(--soft)}
-.pg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
-.pg .tile{grid-column:span 2}.pg .tile.wide{grid-column:span 3}
-.pg .tile.big{grid-column:span 6;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,3vw,40px);align-items:center;background:radial-gradient(80% 90% at 0% 0%,#1e2a6b,transparent 60%),linear-gradient(160deg,#0f1640,#070919);color:#eef0ff;border:0}
-.pg .tile.big p{color:#c5c9ee}.pg .tile.big .more{color:#aab3ff}.pg .tile.big h3{font-size:clamp(44px,5vw,68px)}.pg .tile.big .tg span{border-color:rgba(255,255,255,.2);color:#c5c9ee}
-.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0f1236}.shot img{display:block;width:100%;height:auto}
-.badge{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;background:#aab3ff;color:#0b0e2c;font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:999px}
-.tg{display:flex;flex-wrap:wrap;gap:6px}.tg span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mute)}
-@media(max-width:900px){.pg .tile,.pg .tile.wide{grid-column:span 3}.pg .tile.big{grid-template-columns:1fr}}
-@media(max-width:620px){.pg{grid-template-columns:1fr}.pg .tile,.pg .tile.wide,.pg .tile.big{grid-column:auto}}
-</style>
-<section class="band pj" id="projects"><div class="wrap">
-  <div class="sh"><div><div class="lab">Projects</div><h2>Things I've made</h2></div><p>Hackathon builds, products and equity research.</p></div>
-  <div class="pg" id="pg"></div>
-</div></section>
-
-<style>
-.lg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.lg .tile h3{font-size:28px}
-@media(max-width:900px){.lg{grid-template-columns:1fr 1fr}}@media(max-width:620px){.lg{grid-template-columns:1fr}}
-</style>
-<section class="band" id="leadership"><div class="wrap">
-  <div class="sh"><div><div class="lab">Leadership</div><h2>Societies, teams and fellowships</h2></div><p>B.Tech, Mechanical Engineering · Delhi Technological University · expected 2029.</p></div>
-  <div class="lg" id="lg"></div>
-</div></section>
-
-<style>
-.rc{background:radial-gradient(100% 80% at 85% 0%,#1d2460 0%,#0f1236 45%,var(--night) 90%);color:#eef0ff;position:relative;overflow:hidden;isolation:isolate}
-.rc .lab{color:#aab3ff}.rc .sh p{color:#c5c9ee}
-.hw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:24px;overflow:hidden}
-.hw div{background:rgba(10,13,40,.92);padding:28px 26px;display:flex;flex-direction:column;gap:8px;transition:background .3s}.hw div:hover{background:rgba(26,32,90,.92)}
-.hw b{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(40px,4vw,54px);line-height:1;color:#aab3ff;white-space:nowrap}
-.hw span{font-weight:500;font-size:16.5px}.hw small{color:#a9aed6;font-size:14px}.hw a{color:#aab3ff;font-size:14px;margin-top:auto;padding-top:6px}
-@media(max-width:900px){.hw{grid-template-columns:1fr 1fr}}@media(max-width:560px){.hw{grid-template-columns:1fr}}
-</style>
-<section class="band rc" id="recognition"><svg class="sky" id="sky2" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:-1"></svg><div class="wrap">
-  <div class="sh"><div><div class="lab">Recognition</div><h2>Wins and recognitions</h2></div><p>National case and product competitions, hackathons and letters from the people I've worked with.</p></div>
-  <div class="hw" id="hw"></div>
-</div></section>
-
-<style>
-.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:36px 48px}
-.sk h3{font-size:26px;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.sk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.sk li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14.5px}
-</style>
-<section class="band" id="skills"><div class="wrap">
-  <div class="sh"><div><div class="lab">Skills</div><h2>The toolkit</h2></div><p>Languages: Hindi (native) and English (professional working proficiency).</p></div>
-  <div class="sk" id="sk"></div>
-</div></section>
-
-<style>
-.ct{background:radial-gradient(90% 120% at 15% 0%,#2a3590 0%,#151a4a 45%,var(--night) 85%);color:#eef0ff;text-align:center;position:relative;overflow:hidden;isolation:isolate}
-.ct .lab{justify-content:center;color:#aab3ff}
-.ct h2{font-size:clamp(50px,7.5vw,104px);max-width:14ch;margin:0 auto}.ct h2 i{background:linear-gradient(100deg,#c8ceff,#9aa6ff 40%,#d6b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ct p{color:#c5c9ee;max-width:46ch;margin:22px auto 34px;font-size:17.5px}.ct .cta{justify-content:center}
-.ct .addr{margin-top:28px;font-size:15px;color:#c5c9ee;overflow-wrap:anywhere}
-.ft{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;max-width:1240px;margin:clamp(56px,8vw,96px) auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-size:13.5px;color:#9aa0cc}
-</style>
-<section class="band ct" id="contact"><svg class="sky" id="sky3" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:-1"></svg>
-  <div class="lab">Contact</div>
-  <h2>Let's build something <i>remarkable.</i></h2>
-  <p>Open to internships, consulting projects, partnerships and AI automation work.</p>
-  <div class="cta"><a class="btn p" href="mailto:vansh88a@gmail.com">Email me</a><button class="btn g" type="button" id="cp">Copy email</button><a class="btn g" href="https://www.linkedin.com/in/vansh-malik-64424b372">LinkedIn ↗</a></div>
-  <div class="addr">vansh88a@gmail.com · New Delhi, India</div>
-  <div class="ft"><span>© 2026 Vansh Malik</span><span>A career still being written</span></div>
-</section>
-
-<style>
-.ov{position:fixed;inset:0;background:rgba(5,7,22,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .35s;z-index:20}.ov.on{opacity:1;pointer-events:auto}
-.dr{position:fixed;top:0;right:0;height:100%;width:min(760px,100%);background:var(--bg);z-index:21;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-30px 0 80px -30px rgba(0,0,0,.6)}
-.dr.on{transform:none}
-.dbar{position:absolute;top:14px;right:16px;left:16px;display:flex;gap:8px;z-index:2;align-items:center}
-.dbar .t{margin-right:auto;font-size:13px;color:rgba(255,255,255,.75);background:rgba(0,0,0,.25);padding:6px 12px;border-radius:999px;backdrop-filter:blur(8px)}
-.dbar button{min-width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,12,40,.35);color:#fff;cursor:pointer;font-size:17px;backdrop-filter:blur(8px)}
-.dbar button:hover{background:rgba(255,255,255,.15)}.dbar button:focus-visible{outline:2px solid #fff}
-.db{overflow-y:auto;flex:1}
-.cov{position:relative;padding:92px clamp(24px,5vw,52px) 40px;color:#fff;background:radial-gradient(90% 120% at 100% 0%,var(--k1),transparent 60%),linear-gradient(160deg,var(--k2),#070919);overflow:hidden;isolation:isolate}
-.cov svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.cov .glow{position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(255,255,255,.18);z-index:-1}.cov .glow::after{content:"";position:absolute;inset:36px;border-radius:50%;border:1px dashed rgba(255,255,255,.14)}
-.cov .logo{width:84px;height:84px;border-radius:22px;box-shadow:0 20px 40px -12px rgba(0,0,0,.6);margin-bottom:24px;border:0}
-.cov .logo span{font-size:34px}
-.cov .kd{font-size:13.5px;color:rgba(255,255,255,.8);display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px}
-.cov .kd b{font-weight:600;color:var(--k1)}
-.cov h2{font-size:clamp(44px,6vw,68px);margin-bottom:10px}
-.cov .role{font-size:19px;color:rgba(255,255,255,.88)}
-.cov .sub{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(22px,2.6vw,28px);line-height:1.3;margin:26px 0 0;color:#fff;max-width:30ch}
-.sto{padding:clamp(28px,5vw,52px)}
-.chap{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;padding:26px 0;border-top:1px solid var(--line)}
-.chap:first-child{border-top:0;padding-top:0}
-.chap h4{font-size:24px;color:var(--kc)}
-.chap p{margin:0 0 14px;font-size:17px;line-height:1.75}.chap p:last-child{margin:0}
-.qt{margin:30px 0;padding:6px 0 6px 26px;border-left:2px solid var(--kc);font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(26px,3vw,34px);line-height:1.25}
-.qt small{display:block;font-family:Inter,sans-serif;font-style:normal;font-size:13.5px;color:var(--mute);margin-top:10px}
-.dk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0 30px}
-.dk div{background:var(--soft);border-radius:18px;padding:20px;border:1px solid var(--line)}.dk b{font-family:"Instrument Serif",serif;font-weight:400;font-size:44px;line-height:1;display:block;color:var(--kc);white-space:nowrap}.dk span{font-size:14px;color:var(--mute);display:block;margin-top:8px;line-height:1.4}
-.sto .shot{margin:24px 0}
-.sto h5{font-size:13.5px;font-weight:500;color:var(--mute);margin:28px 0 12px}
-.lk{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.lk a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;font-size:14.5px}
-.nx{display:flex;align-items:center;gap:16px;width:100%;text-align:left;margin-top:40px;padding:20px;border-radius:20px;border:1px solid var(--line);background:var(--soft);cursor:pointer}
-.nx:hover{border-color:var(--acc)}.nx small{display:block;font-size:13px;color:var(--mute)}.nx strong{font-family:"Instrument Serif",serif;font-weight:400;font-size:26px;display:block;line-height:1.1}.nx .ar{margin-left:auto;font-size:22px;color:var(--acc)}
-@media(max-width:600px){.chap{grid-template-columns:1fr;gap:8px}}
-:root{--kc:var(--acc)}
-</style>
-<div class="ov" id="ov"></div>
-<aside class="dr" id="dr" role="dialog" aria-modal="true" aria-labelledby="dt" aria-hidden="true">
-  <div class="dbar"><span class="t" id="dpos"></span><button type="button" id="dprev" aria-label="Previous story">←</button><button type="button" id="dnext" aria-label="Next story">→</button><button type="button" id="dclose" aria-label="Close">✕</button></div>
-  <div class="db" id="db"></div>
-</aside>
-
-<script>
-{
-/* kind palettes: cover glow, cover base, light accent, dark accent */
-const KP={Venture:["#8f9cff","#1d2470","#3341d6","#9aa6ff"],Marketing:["#ff8fab","#4a1838","#c2255c","#ff9fbb"],Research:["#5fd3da","#0d3442","#0e7c86","#6fdde4"],Consulting:["#6ee0a8","#0f3a2c","#0f7a4c","#7ee8b4"],Product:["#c3a2ff","#2e1858","#6c3fd1","#c9adff"],Project:["#8fb4ff","#0f2050","#2456c9","#9cc0ff"],Leadership:["#c8ceff","#232a72","#3341d6","#b4bcff"]};
-const kindOf=k=>KP[k]?k:'Leadership';
-const L=n=>`<div class="logo"><img src="logos/${n}.png" alt=""></div>`;
-const M=t=>`<div class="logo"><span>${t}</span></div>`;
-const logo=s=>s.lg?L(s.lg):M(s.mono);
-const dark=()=>document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
-const kc=k=>KP[kindOf(k)][dark()?3:2];
-
-/* stories: c context, r role, i impact, q quote [text, attribution] */
-const S=[
- {id:"momentum",lg:"momentum",org:"Momentum AI",role:"Founder and CEO",d:"May 2026 to present",k:"Venture",sub:"Every missed call is a missed sale. I started a company to answer them.",
-  c:["Premium businesses lose money in the minutes between a customer reaching out and someone replying. A buyer considering a high-value D2C product or a premium property rarely waits; they simply move on."],
-  r:["I founded Momentum AI to close that gap. We engineer autonomous voice agents for high-AOV D2C brands and premium real estate firms, so every enquiry gets an immediate, intelligent response at any hour.","We proved the model first with workflow automation. For Hypotenuse Analytics we built automated content and audience workflows. For Andaaz Fashion we rebuilt the warehouse communication systems to raise daily throughput."],
-  i:["Audience growth of 145× for Hypotenuse Analytics, 35% higher daily throughput for Andaaz Fashion, and ₹25,000 in revenue within 60 days of launch.","I later pitched Momentum AI directly to Varun Mayya at Google Gemini's Fund My Crazy event at IIT Delhi, one of the proudest rooms I've stood in so far."],
-  q:["Delayed response times should turn into immediate revenue, not lost customers.","The idea behind Momentum AI"],
-  keys:[["145×","audience growth for Hypotenuse Analytics"],["₹25K","revenue within 60 days of launch"],["+35%","daily throughput at Andaaz Fashion"]],skills:["Team Leadership","Entrepreneurship","Co-creation","AI Workflow Automation","Voice AI"]},
- {id:"sentix",lg:"sentix",org:"Sentix Security",role:"Chief Marketing Officer",d:"Oct 2026 to present · Remote",k:"Venture",sub:"Telling startups the truth about their servers, in plain words.",
-  c:["Most early-stage startups log everything on their servers: logins, processes, connections. Almost nobody reads those logs. There's no security team, alerts pile up, and when something goes wrong CERT-In expects an incident report within six hours."],
-  r:["SENTIX is an AI security analyst that connects scattered alerts into one clear incident, explains it in plain words and hands teams a report they can act on. As CMO I own brand positioning and marketing strategy, and I run cross-functional initiatives and campaigns to grow market presence and customer acquisition."],
-  i:["We opened with a free 30-day pilot for five startups, built to earn honest feedback before scaling. It puts the product in front of exactly the teams it was made for."],
-  q:["Your servers log everything. The question is who is actually reading them.","How we open every Sentix conversation"],
-  keys:[["6 hrs","CERT-In reporting window we help teams meet"],["30 days","free pilot for 5 startups"]],skills:["Brand Positioning","Marketing Strategy","Go-to-market","Customer Acquisition"]},
- {id:"creatorscrew",lg:"creatorscrew",org:"Creator's Crew",role:"Co-Founder",d:"Nov 2026 to present",k:"Venture",sub:"Clear briefs for brands, clear terms for clippers.",
-  c:["Creator campaigns involve a lot of handoffs. Brands need clear briefs, organised reviews and verifiable results. Clippers need clear scope, agreed terms and useful feedback. Today most of that lives in scattered chats and spreadsheets."],
-  r:["As co-founder I'm shaping the product around one clean path for both sides: the campaign brief, submissions, approvals, tracking and payout records, all in one place. It starts in India and is designed to scale globally across LinkedIn, Instagram, TikTok, YouTube and X."],
-  i:["We're building in public, asking brands and clippers which step hurts most, so the workflow is designed around real friction rather than guesses."],
-  q:["The best creator campaigns are the ones where nobody has to chase anybody.","What Creator's Crew is built for"],
-  keys:[["5","platforms in scope from day one"]],skills:["Product Strategy","Creator Economy","Community Building"]},
- {id:"finfreex",lg:"finfreex",org:"FinFreeX",role:"Chief Marketing Officer",d:"Mar 2026 to Aug 2026",k:"Venture",sub:"Making smart money management accessible to everyone.",
-  c:["Personal finance tools often feel built for people who already understand finance. FinFreeX set out to change that with tools that give everyday users seamless control over their money."],
-  r:["As CMO I led marketing for this early-stage fintech over six months, from how the product was positioned to how it reached its first users."],
-  i:["It was my first C-level marketing role, and its lessons carried straight into my work at Sentix Security."],
-  keys:[["6 mo","leading marketing as CMO"]],skills:["Brand Strategy","Fintech Marketing","Positioning"]},
-
- {id:"phoebe",lg:"phoebe",org:"Phoebe Research",role:"Associate",d:"Jun 2026 to present · Remote",k:"Research",sub:"Research only matters when someone can act on it.",
-  c:["Phoebe Research supports strategic decisions with careful analysis of businesses and industries."],
-  r:["I evaluate business models and industry verticals to identify growth opportunities and support ongoing research projects. Much of the job is synthesis: taking complex data sets and shaping them into a clear argument."],
-  i:["My work ships as actionable reports and presentations that internal stakeholders use for strategic decision making."],
-  skills:["Business Research","Industry Analysis","Reporting","Data Synthesis"]},
- {id:"pw",lg:"pw",org:"PhysicsWallah",role:"PW Channel Partner",d:"Mar 2026 to present",k:"Marketing",sub:"Students trust students. I built PW's presence on that.",
-  c:["Students choose learning platforms the way they choose most things: by asking the people around them."],
-  r:["As an official PW Channel Partner I position PhysicsWallah's offerings for students and grow adoption through peer-to-peer marketing. I also coordinate study sessions that turn a brand into a community."],
-  i:["Student enrolment on the platform rose by 20%. I ran 10+ study sessions across a campus of more than 10,000 students, and PW formally recognised me as an Official Channel Partner."],
-  keys:[["+20%","student enrolment"],["10+","study sessions run"],["10K+","students on campus"]],skills:["Positioning (Marketing)","Community Engagement","Peer Marketing"]},
- {id:"google",lg:"google",org:"Google",role:"Campus Ambassador · Google Student Ambassador, Gemini",d:"Apr 2026 to Sep 2026",k:"Marketing",sub:"Walking into Google was a dream. Leaving with its Certificate of Recognition was better.",
-  c:["Google's Student Ambassador Program brings Gemini to campuses across India. My campus was DTU, and the task was to make AI genuinely useful for students rather than just familiar."],
-  r:["I led targeted outreach across DTU and organised more than five interactive workshops on practical AI applications. Along the way I stood in bigger rooms than ever before: AI Day for Startups India 2026 at IIT Delhi, Gemini's Fund My Crazy event, and the Google Gurgaon office itself."],
-  i:["More than 500 students adopted AI tools, and student resource utilisation improved by 40%. I closed the semester with Google's Certificate of Recognition for outstanding performance and exceptional contribution."],
-  q:["The tenure ends here. The standards, the hunger, and the friendships stay.","From my reflection on the program"],
-  keys:[["500+","students onboarded to AI tools"],["5+","workshops organised"],["+40%","resource utilisation"]],skills:["Positioning (Marketing)","Public Speaking","Community Building","Workshops"],img:["img/google.jpg"]},
- {id:"zyber",lg:"zyber",org:"Zyber",role:"Intern, Product and Growth",d:"Apr 2026 to Sep 2026 · Remote",k:"Product",sub:"Learning how an idea becomes a product, from the inside.",
-  c:["Zyber is a social networking platform that brings people together through real-life networking, especially for Gen Z."],
-  r:["I worked with the product and growth team across research and go-to-market, analysing user behaviour data to optimise onboarding flows and improve overall retention."],
-  i:["I watched the platform grow and reach more people month after month, and finished with a Certificate of Appreciation from the team."],
-  q:["Building something from the ground up teaches you how things actually work.","What I took away from Zyber"],
-  skills:["Product Analytics","Go-to-market","User Research","Retention"]},
- {id:"hypotenuse",lg:"hypotenuse",org:"Hypotenuse Analytics",role:"Digital Marketing and Media Head",d:"May 2026 to Jul 2026 · Noida, hybrid",k:"Marketing",sub:"Three months, three platforms, and a Letter of Recommendation.",
-  c:["Hypotenuse Analytics brought me in part-time to lead its digital marketing and media across social platforms."],
-  r:["I directed the digital marketing strategy, managed content pipelines, ran Google Ads and trained four team members on digital marketing practice. Through Momentum AI we also built the automated workflows that powered the audience engine."],
-  i:["Client engagement grew by 45% across three platforms, organic reach by 30% and team content output by 25%. The automation work drove a 145× increase in audience growth, and the team recognised it with a Letter of Recommendation."],
-  keys:[["+45%","client engagement"],["+30%","organic reach"],["145×","audience growth"]],skills:["Google Ads","Content Strategy","Team Training","Automation"],links:[["View the Letter of Recommendation","https://lnkd.in/p/dUVEwmj6"]]},
- {id:"gyaane",lg:"gyaane",org:"GYAAN-E",role:"Campus Representative",d:"Jan 2026 to May 2026",k:"Marketing",sub:"The brand's voice on campus.",
-  c:["GYAAN-E needed a presence among DTU students."],r:["For five months I represented the brand at DTU, building awareness and connecting the platform with the campus community."],i:["It was an early lesson in campus marketing that carried into my later ambassador roles."],skills:["Campus Marketing","Outreach"]},
- {id:"hungeraid",mono:"HA",org:"Hunger Aid Foundation",role:"Intern",d:"Jan 2026 to Mar 2026",k:"Consulting",sub:"Planning how a meal reaches more people.",
-  c:["Hunger Aid Foundation wanted to establish its presence in new target cities, and every new city meant new costs, new people and new logistics."],
-  r:["I formulated the end-to-end setup plan and operational strategy for the expansion. On the numbers side, I built financial models projecting setup costs, operational budgets and long-term resource sustainability."],
-  i:["The workflows and cost structures I designed helped scale food distribution to more than 200 people every week and accelerated launch readiness by 15%."],
-  keys:[["200+","people served weekly"],["15%","faster launch readiness"]],skills:["Business Strategy","Financial Modelling","Operations"]},
- {id:"kind",lg:"kind",org:"Kind Fertility",role:"Intern",d:"Jan 2026 to Mar 2026",k:"Consulting",sub:"Finding the gaps a healthcare brand could own.",
-  c:["Kind Fertility was preparing to enter a competitive market and needed to know exactly where it stood."],
-  r:["I ran in-depth financial analysis and industry benchmarking against more than 15 competitors, then mapped their strategies and pricing models."],
-  i:["I delivered three data-driven insights that shaped the broader business strategy and brought the market entry plan forward by two weeks."],
-  keys:[["15+","competitors benchmarked"],["3","strategic insights"],["2 wks","faster market entry"]],skills:["Pricing Strategy","Competitive Analysis","Financial Analysis","Industry Benchmarking"]},
- {id:"zuno",lg:"zuno",org:"Zuno General Insurance",role:"Intern",d:"Dec 2025 to Mar 2026",k:"Research",sub:"Electric vehicles change the road. They also change risk.",
-  c:["Traditional insurance risk models were built for combustion engines. Electric vehicles bring new technology, new failure points and new driver behaviour."],
-  r:["I researched EV technology in depth and mapped more than 50 factors that influence insurance risk assessment, then evaluated how the evolving EV landscape affects traditional risk models."],
-  i:["My data-driven insights on market trends and risk management raised product-market alignment scores by 20%."],
-  keys:[["50+","risk factors mapped"],["+20%","product-market alignment"]],skills:["Risk Modelling","Data-driven Decision Making","Financial Analysis"]},
- {id:"woohl",lg:"woohl",org:"Woohl",role:"Sales and Marketing Intern",d:"Nov 2025 to Jan 2026",k:"Marketing",sub:"Finding the first customers for an early-stage venture.",
-  c:["Woohl was an early-stage venture that needed customers and a market presence, fast."],
-  r:["I executed targeted outreach and lead generation strategies, developed digital campaigns for brand visibility and community engagement, and used demographic research to refine sales funnels."],
-  i:["We acquired more than 150 new customers in three months, and tracking engagement KPIs lifted lead conversion by 25%."],
-  keys:[["150+","customers in 3 months"],["+25%","lead conversion"]],skills:["Lead Generation","Campaign Management","Market Analysis"]},
- {id:"rendezvous",lg:"rendezvous",org:"Rendezvous, IIT Delhi",role:"Campus Ambassador",d:"Sep 2025 to Oct 2025",k:"Marketing",sub:"My first campaign: bringing DTU to IIT Delhi's festival.",
-  c:["Rendezvous, IIT Delhi's annual cultural festival, wanted to grow attendance beyond its own campus."],
-  r:["As Campus Ambassador I promoted the festival across DTU through strategic outreach and brand advocacy."],
-  i:["The campaign drove more than 300 registrations and grew cross-campus attendance by 40%."],
-  keys:[["300+","registrations"],["+40%","cross-campus attendance"]],skills:["Brand Advocacy","Strategic Outreach","Growth Marketing","Stakeholder Management"]},
-
- {id:"ecell",lg:"ecell",org:"E-Cell, DTU",role:"Co-Head",d:"Aug 2026 to present",k:"Leadership",sub:"From Corporate Executive to co-leading the cell.",
-  c:["E-Cell DTU is the university's entrepreneurship cell."],
-  r:["I joined in October 2025 as a Corporate Executive focused on online lead generation, and since August 2026 I've co-led the cell."],
-  i:["This year E-Cell DTU qualified as one of 30 E-Cells, out of 110 registered nationwide, for the National Finals of the inaugural Mesa Venture League at Mesa School of Business, Bengaluru, in January 2027."],
-  keys:[["Top 30","of 110 E-Cells nationally"]],skills:["Leadership","Online Lead Generation","Event Management"]},
- {id:"assets",lg:"assets",org:"ASSETS, the Finance and Investment Society of DTU",role:"Strategy and Research Head",d:"Sep 2026 to present",k:"Leadership",sub:"From Associate to heading research.",
-  c:["ASSETS is DTU's finance and investment society."],
-  r:["I began as an Associate in October 2025 and now head strategy and research. I co-authored our equity research reports on the Jio Platforms IPO and the Zepto IPO."],
-  i:["Our research is published publicly, and the team's learning visit to SEBI's Northern Regional Office connected classroom finance with how India's markets are actually regulated."],
-  keys:[["2","IPO research reports"]],skills:["Equity Research","Financial Analysis","Strategic Planning"],links:[["Read the Jio Platforms IPO report","https://lnkd.in/p/dWycuFGx"]]},
- {id:"dcg",lg:"dcg",org:"DTU Consulting Group",role:"Acquisition and Outreach Executive",d:"Sep 2025 to Sep 2026",k:"Leadership",sub:"Consulting, M&A and outreach.",
-  c:["DTU Consulting Group is the university's student consulting society."],r:["As Acquisition and Outreach Executive I focused on mergers and acquisitions and online lead generation for the group."],i:["Alongside this work, I placed in the Top 5 at DTU Invictus' M&A Competition."],
-  skills:["Mergers and Acquisitions","Online Lead Generation"]},
- {id:"cyc",lg:"cyc",org:"Commonwealth Youth Council",role:"Policy and Diplomacy Fellow",d:"Oct 2026 to present",k:"Leadership",sub:"How India engages the world, and how the world engages India.",
-  c:["The Commonwealth Policy and Diplomacy Fellowship brings young people into conversations on international relations."],r:["As a Fellow I study bilateral and multilateral dynamics, exploring how India engages globally and how the international community engages with India."],i:["It widens the lens I bring to strategy work, from markets to geopolitics."],skills:["Policy Research","Diplomacy"]},
- {id:"raftaar",lg:"raftaar",org:"Team Raftaar",role:"Mechatronics Engineer",d:"Aug 2025 to Oct 2026",k:"Leadership",sub:"The engineering side of my engineering degree.",
-  c:["Team Raftaar is a student engineering team."],r:["For over a year I worked as a mechatronics engineer with the team, applying what I learn in Mechanical Engineering to a hands-on build."],i:["It kept my engineering grounded in real hardware while my other work grew on the business side."],skills:["CAD","AutoCAD","Mechatronics"]},
- {id:"geg",mono:"GEG",org:"The GEG Global Foundation",role:"Volunteer",d:"2026",k:"Leadership",sub:"Grassroots work toward a Viksit Bharat.",
-  c:["The GEG Global Foundation is a youth organisation creating grassroots impact across India."],r:["I've been associated with the foundation and, under International Volunteer Year 2026, joined its student delegation."],i:["The delegation, 70 volunteers chosen from more than 600 applicants, visited the Parliament of India and the PMO complex."],skills:["Community Engagement"]},
- {id:"udipi",mono:"TU",org:"Team Udipi",role:"Member",d:"Aug 2025 to Dec 2025",k:"Leadership",sub:"One of my first teams at DTU.",
-  c:["Team Udipi was one of the first student teams I joined at DTU."],r:["I was a member through my first semester."],i:["It was where campus life, and teamwork at DTU, began for me."],skills:["Teamwork"]},
-
- {id:"indrasetu",mono:"IS",org:"IndraSetu",role:"Smart India Hackathon 2026 · Finalist",d:"Problem SIH26059 · Team ID 160182",k:"Project",sub:"Teaching ships to read Antarctic ice before it reads them.",
-  c:["Ships heading to Antarctica face sea ice that shifts every day, icebergs that drift unpredictably and satellite connectivity that drops when it matters most. Existing tools either forecast the environment without planning routes, or plan routes without predicting icebergs."],
-  r:["Team IndraSetu built a decision support system that does both, in five stages: observation, prediction, fusion, decision and monitoring.","A masked ConvLSTM forecasts next-day sea ice concentration on a 128 by 128 grid from seven days of satellite data. A GRU with attention, paired with XGBoost, predicts iceberg drift at 24, 48 and 72 hours. A dynamic risk engine fuses ice, iceberg, hazard and weather risk into a single surface, and a risk-aware A* router squares that risk in its path cost, so dangerous zones become mathematically unviable rather than merely slower.","I built it with Keshav Raj, Prachi Aggarwal, Krish Kumar, Shubh Srivastava and Paarth Gupta, mentored by Dr Yeshwant Singh of DTU's Department of CSE."],
-  i:["During a voyage the system re-evaluates risk and reroutes automatically within 60 seconds, scans planned routes for cyclones every 50 km, and falls back to offline physics estimates during SATCOM blackouts. Every route comes with its reasoning, so a captain knows why one path beat another. The solution took us to the finals of Smart India Hackathon 2026."],
-  q:["Squaring the risk makes critical threats unviable, not just incremental delays.","The core idea in our routing engine"],
-  keys:[["5,442","satellite sea ice files processed"],["516K+","iceberg observations"],["60 sec","automatic rerouting"]],skills:["Python","PyTorch","NumPy","scikit-learn","React","Node","Leaflet","Docker"],
-  img:["img/sih-2.jpg","img/sih-3.jpg"],links:[["Prototype on GitHub","https://github.com/rajkeshavmi4/SIH-Project"],["Watch the demo","https://drive.google.com/file/d/1Nvax8cDIl3OKQBGFFdXUXoeIhRt-VjKl/view?usp=sharing"]]},
- {id:"campushustle",mono:"CH",org:"Campus Hustle",role:"Web platform",d:"Product",k:"Project",sub:"Turning academic chaos into a structured success strategy.",
-  c:["Life at DTU is full of opportunity and short on structure. Students juggle academics, clubs, internships and placements with little guidance on what to do when."],
-  r:["Campus Hustle is a web platform built for the DTU ecosystem. It gives every student a personalised, executable roadmap with a six-month action plan, a personalised AI mentorship interface, a network of alumni and industry experts, an advanced CV analyser and a GPA calculator."],
-  i:["One place that turns a semester of scattered goals into a plan a student can actually follow."],
-  skills:["Web Development","Tailwind CSS","JavaScript","Product Design"],img:["img/campushustle.jpg"],links:[["See Campus Hustle","https://lnkd.in/p/dzxuBEsC"]]},
- {id:"kmrl",mono:"KM",org:"AI Train Induction and Scheduling",role:"Smart India Hackathon 2025",d:"Kochi Metro Rail (KMRL)",k:"Project",sub:"Automating how Kochi Metro decides which trains run tomorrow.",
-  c:["Every night a metro system has to decide which trains enter service, which go to maintenance and which stand by. At Kochi Metro much of that planning was manual."],
-  r:["For Smart India Hackathon 2025 we developed an AI optimisation platform for KMRL to automate train induction and scheduling."],
-  i:["The project was my first SIH, and the foundation for the more ambitious IndraSetu a year later."],skills:["Optimisation","Python","AI"]},
- {id:"jio",mono:"JIO",org:"Jio Platforms IPO",role:"Equity research report",d:"ASSETS DTU · 18 pages",k:"Project",sub:"One of India's most anticipated IPOs, analysed from the ground up.",
-  c:["The Jio Platforms IPO is one of the most anticipated listings in India's markets."],
-  r:["With the ASSETS DTU research team, I co-authored an 18-page report covering the business, its growth potential, financials and industry landscape."],
-  i:["The published report breaks down the opportunity and what the IPO could mean for investors and for India's telecom and digital ecosystem."],
-  keys:[["18","pages of research"],["10","analysts on the team"]],skills:["Equity Research","Valuation","Financial Analysis"],links:[["Read the report","https://lnkd.in/p/dWycuFGx"]]},
- {id:"zepto",mono:"Z",org:"Zepto IPO",role:"Equity research report",d:"ASSETS DTU",k:"Project",sub:"Quick commerce goes public.",
-  c:["Zepto's IPO puts India's quick commerce story in front of public market investors."],r:["With ASSETS DTU, I wrote an equity research report on the Zepto IPO, analysing the company ahead of its listing."],i:["A second published IPO report alongside our work on Jio Platforms."],skills:["Equity Research","Financial Analysis"]}
-];
-const by=Object.fromEntries(S.map(s=>[s.id,s]));
-const tint=(el,k)=>el.style.setProperty('--k',KP[kindOf(k)][0]);
-
-/* stars */
-const stars=(id,n)=>{const s=document.getElementById(id);if(!s)return;let h='';let seed=id.length*97;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
- for(let i=0;i<n;i++){const x=(r()*100).toFixed(2),y=(r()*100).toFixed(2),z=(r()*1.1+.3).toFixed(2),o=(r()*.6+.25).toFixed(2);h+=`<circle cx="${x}%" cy="${y}%" r="${z}" fill="#fff" opacity="${o}"${i%9===0?' class="tw" style="animation-delay:'+(r()*4).toFixed(1)+'s"':''}/>`}s.innerHTML=h};
-stars('sky',150);stars('sky2',90);stars('sky3',110);
-
-/* marquee */
-const mq=S.filter(s=>s.lg);const row=mq.map(s=>`<button type="button" data-s="${s.id}" tabindex="-1">${L(s.lg)}${s.org.split(',')[0]}</button>`).join('');
-document.getElementById('mq').innerHTML=row+row;
-
-const tile=s=>`<button class="tile" data-s="${s.id}" type="button" style="--k:${KP[kindOf(s.k)][0]}"><div class="top">${logo(s)}<div class="meta"><em>${s.role}</em>${s.d}</div></div><h3>${s.org.split(',')[0]}</h3><p>${s.sub}</p><span class="more">Read the story →</span></button>`;
-document.getElementById('vside').innerHTML=['sentix','creatorscrew','finfreex'].map(i=>tile(by[i])).join('');
+/* horizontal wins */
+.hs{position:relative;height:var(--hh,400vh)}
+.hs .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,4vh,50px)}
+.hs .head{padding:0 var(--pad);display:flex;justify-content:space-between;align-items:end;gap:20px;max-width:calc(var(--max) + 2*var(--pad));width:100%;margin:0 auto}
+.hs .head h2{font-size:clamp(46px,7vw,110px)}
+.hs .rail{display:flex;gap:18px;padding:0 var(--pad);will-change:transform}
+.wcard{flex:none;width:clamp(290px,34vw,520px);text-align:left;background:none;border:0;padding:0;display:block}
+.wcard .im{position:relative;aspect-ratio:4/5;border-radius:26px;overflow:hidden;background:var(--bg3)}
+.wcard .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s}
+.wcard:hover .im img{transform:scale(1.06)}
+.wcard .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(5,6,13,.9))}
+.wcard .tb{position:absolute;left:18px;top:18px;z-index:2;background:var(--lime);color:#05060d;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+.wcard .cap{position:absolute;left:22px;right:22px;bottom:20px;z-index:2}
+.wcard .cap h3{font-size:clamp(30px,3vw,46px)}
+.wcard .cap span{display:block;color:#c9cbe6;margin-top:8px;font-size:14.5px}
+.wcard.end{display:flex;align-items:center;justify-content:center;aspect-ratio:auto}
+.wcard.end a{width:clamp(220px,22vw,320px);aspect-ratio:1;border-radius:50%;background:var(--lime);color:#05060d;display:grid;place-items:center;text-align:center;text-decoration:none;font:800 clamp(26px,2.6vw,38px)/1 var(--display);letter-spacing:-.04em;transition:transform .6s var(--ease)}
+.wcard.end a:hover{transform:scale(1.06) rotate(-6deg)}
+.hs .bar{margin:0 var(--pad);height:2px;background:var(--line);position:relative;max-width:calc(var(--max));align-self:stretch}
+.hs .bar i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--lime);transform-origin:0 50%;transform:scaleX(0)}
+@media(max-width:760px){.hs{height:auto}.hs .stick{position:relative;height:auto;padding:90px 0}.hs .rail{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;scrollbar-width:none}.wcard{scroll-snap-align:start;width:80vw}.hs .bar{display:none}}
 
 /* experience */
-const ex=['phoebe','pw','google','zyber','hypotenuse','gyaane','hungeraid','kind','zuno','woohl','rendezvous'];
-const cats=['All','Marketing','Research','Consulting','Product'];
-const fl=document.getElementById('filt'),xl=document.getElementById('xl');let cur='All';
-const drawX=()=>{fl.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
- xl.innerHTML=ex.filter(i=>cur==='All'||by[i].k===cur).map(i=>{const s=by[i];const now=/present/.test(s.d);return `<li><button type="button" data-s="${i}" style="--k:${KP[s.k][0]}">${logo(s)}<div><span class="chip">${s.k}${now?' · Current':''}</span><h3>${s.org}</h3><div class="r">${s.role}</div></div><div class="d">${s.d.split(' · ')[0]}</div><span class="ar">→</span></button></li>`}).join('')};
-fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;drawX()});drawX();
+.xl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.xl li{border-bottom:1px solid var(--line)}
+.xl button{position:relative;width:100%;display:grid;grid-template-columns:60px minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;text-align:left;background:none;border:0;padding:26px 8px;overflow:hidden;isolation:isolate}
+.xl button::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--k);transform:scaleY(0);transform-origin:50% 100%;transition:transform .55s var(--ease)}
+.xl button:hover::before{transform:none}
+.xl button:hover{color:#05060d}.xl button:hover .r,.xl button:hover .d,.xl button:hover .chip{color:#05060d}
+.xl h3{font-size:clamp(26px,2.8vw,40px);transition:transform .5s var(--ease)}
+.xl button:hover h3{transform:translateX(10px)}
+.xl .r{color:var(--mute);font-size:15.5px}
+.xl .d{color:var(--mute);white-space:nowrap;text-align:right}
+.chip{display:inline-flex;align-items:center;gap:6px;color:var(--mute);margin-bottom:6px}.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--k)}
+.chip.now::after{content:"Now";margin-left:6px;color:var(--lime);background:rgba(215,255,61,.1);padding:2px 6px;border-radius:4px}
+@media(max-width:760px){.xl button{grid-template-columns:48px minmax(0,1fr);gap:4px 14px}.xl .logo{grid-row:1/3;width:48px;height:48px}.xl .r{grid-column:2}.xl .d{grid-column:2;text-align:left}}
 
 /* projects */
-const P=by.indrasetu;
-document.getElementById('pg').innerHTML=`<button class="tile big" data-s="indrasetu" type="button" style="--k:#8fb4ff"><div style="display:flex;flex-direction:column;gap:14px"><span class="badge">Smart India Hackathon 2026 · Finalist</span><h3>IndraSetu</h3><p>An AI decision support system for safe navigation through Antarctic sea ice: ice forecasting, iceberg trajectory prediction and risk-aware routing that keeps working offline.</p><div class="tg">${['Masked ConvLSTM','GRU + XGBoost','Risk-weighted A*','React','Docker'].map(t=>`<span>${t}</span>`).join('')}</div><span class="more">Read the story →</span></div><div class="shot"><img src="img/sih-3.jpg" alt="IndraSetu technical approach slide" loading="lazy"></div></button>`+
- [['campushustle','wide'],['kmrl','wide'],['jio',''],['zepto',''],['lor','']].map(([i,c])=>{
-  if(i==='lor')return `<button class="tile" data-s="hypotenuse" type="button" style="--k:${KP.Marketing[0]}"><div class="top">${L('hypotenuse')}<div class="meta"><em>Letter of Recommendation</em>Hypotenuse Analytics</div></div><h3>Recognised for our work</h3><p>A Letter of Recommendation from Hypotenuse Analytics for the marketing and automation work behind their growth.</p><span class="more">Read the story →</span></button>`;
-  const s=by[i];return `<button class="tile ${c}" data-s="${i}" type="button" style="--k:${KP.Project[0]}">${s.img?`<div class="shot"><img src="${s.img[0]}" alt="${s.org} screenshot" loading="lazy"></div>`:''}<div class="top">${logo(s)}<div class="meta"><em>${s.role}</em>${s.d}</div></div><h3>${s.org}</h3><p>${s.sub}</p><span class="more">Read the story →</span></button>`}).join('');
+.pg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.pg .card{grid-column:span 2}.pg .card.w3{grid-column:span 3}
+.pg .card.big{grid-column:span 6;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;background:radial-gradient(80% 100% at 0% 0%,#1e2a7b,transparent 60%),linear-gradient(160deg,#0f1640,#070919);border:0}
+.pg .card.big h3{font-size:clamp(56px,7vw,112px)}
+.shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0f1236}.shot img{width:100%;height:auto;transition:transform 1s var(--ease)}.card:hover .shot img{transform:scale(1.04)}
+.badge{display:inline-flex;align-self:flex-start;background:var(--lime);color:#05060d;font:700 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+.live{display:inline-flex;align-items:center;gap:8px;color:var(--lime);font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}.live i{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:pulse 1.4s infinite}
+@media(max-width:960px){.pg .card,.pg .card.w3{grid-column:span 3}.pg .card.big{grid-template-columns:1fr}}
+@media(max-width:620px){.pg{grid-template-columns:1fr}.pg .card,.pg .card.w3,.pg .card.big{grid-column:auto}}
 
-document.getElementById('lg').innerHTML=['ecell','assets','dcg','cyc','raftaar','geg','udipi'].map(i=>tile(by[i])).join('');
+/* leadership + skills */
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.lg .card h3{font-size:30px}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:44px 56px}
+.sk h3{font-size:30px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.sk h3 small{font:500 12px var(--mono);color:var(--lime)}
+.sk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sk li{border:1px solid var(--line2);border-radius:999px;padding:8px 15px;font-size:14.5px;transition:all .3s}
+.sk li:hover{background:var(--ink);color:#05060d;border-color:var(--ink)}
+.edu{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:30px 0;border-block:1px solid var(--line);margin-bottom:60px}
+.edu b{font:800 clamp(26px,3vw,40px)/1.05 var(--display);letter-spacing:-.04em;display:block}
+.edu span{color:var(--mute)}
+</style>
+</head>
+<body data-page="home" id="top">
 
-const H=[["Finalist","Smart India Hackathon 2026","IndraSetu · Antarctic navigation AI"],["Top 5","CaseQuest, National Finalist","IIT Roorkee"],["Top 5","Productathon, National Finalist","IIT Roorkee"],["Top 5","M&A Competition","DTU Invictus"],["2nd","DeCyber","Delhi Technological University"],["2nd","Inverto","NSUT"],["3rd","CaseEquation'26","SGNDKC"],["Google","Certificate of Recognition","Google Student Ambassador Program 2026"],["LOR","Letter of Recommendation","Hypotenuse Analytics","https://lnkd.in/p/dUVEwmj6"],["PW","Official Channel Partner","PhysicsWallah"],["Zyber","Certificate of Appreciation","Product and Growth internship"],["Top 30","Mesa Venture League finals","E-Cell DTU, out of 110 E-Cells"]];
-document.getElementById('hw').innerHTML=H.map(([b,t,s,u])=>`<div><b>${b}</b><span>${t}</span><small>${s}</small>${u?`<a href="${u}">View letter ↗</a>`:''}</div>`).join('');
+<section class="hero" id="hero">
+ <div class="aur" aria-hidden="true"></div>
+ <canvas data-stars="180" aria-hidden="true"></canvas>
+ <div class="hgrid">
+  <div>
+   <div class="kick mono rv"><span><b>●</b> Founder &amp; CEO · Momentum AI</span><span>CMO · Sentix Security</span><span>Co-Founder · Creator's Crew</span></div>
+   <h1 class="name" aria-label="Vansh Malik"><span class="ln" aria-hidden="true">Vansh</span><span class="ln" aria-hidden="true">Malik<i class="s">.</i></span></h1>
+   <p class="lede rv d2">I build companies while studying engineering at DTU. <b>National case champion</b> at Masters' Union, <b>Smart India Hackathon 2026 finalist</b>, and the founder of an AI voice company, all within my first two years at DTU.</p>
+   <div class="cta rv d3"><a class="btn p" data-mag href="wins.html">See the wins <span class="ar">→</span></a><a class="btn g" data-mag href="story.html">Read my story</a></div>
+  </div>
+  <div class="portrait">
+   <div class="badge-r" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="cp" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text font-family="JetBrains Mono" font-size="9.4" letter-spacing="2.6" fill="#f1f2ff"><textPath href="#cp">FOUNDER ✦ MARKETER ✦ ENGINEER ✦ </textPath></text></svg><b>✦</b></div>
+   <div class="arch"><img src="img/portrait.jpg" alt="Portrait of Vansh Malik" fetchpriority="high"></div>
+   <a class="chipf c1" href="wins.html#w-caseunion"><b>#1</b><small>Case Union 4.0 · National</small></a>
+   <a class="chipf c2" href="wins.html#w-sih26"><b>SIH '26</b><small>National finalist</small></a>
+   <a class="chipf c3" href="#ventures"><b>145×</b><small>audience growth for a client</small></a>
+  </div>
+ </div>
+ <div class="hfoot mono"><span class="sc"><i></i>Scroll</span><span class="hide-m">Currently: <span class="rot"><span>Building Momentum AI</span><span>Leading marketing at Sentix</span><span>Co-heading E-Cell DTU</span><span>Heading research at ASSETS</span></span></span><span>New Delhi, India</span></div>
+</section>
 
-const K=[["Marketing and growth",["Performance Marketing","Growth Marketing","Google Ads","Meta Ads","Google Analytics","Positioning","Brand Advocacy","Online Lead Generation","Strategic Outreach","Video Editing"]],["Strategy and finance",["Business Strategy","Pricing Strategy","Mergers and Acquisitions","Financial Analysis","Financial Modelling","Competitive Analysis","Industry Benchmarking","Data-driven Decision Making","Strategic Planning"]],["Technology",["Python","Java","JavaScript","HTML","Tailwind CSS","Pandas","NumPy","TensorFlow","Keras","SQL","AI Workflow Automation"]],["Engineering",["Computer-Aided Design","AutoCAD","Mechatronics"]],["Leadership",["Team Leadership","Team Management","Entrepreneurship","Co-creation","Stakeholder Management","Community Engagement","Member Relations","Event Management","Communication","Problem Solving"]]];
-document.getElementById('sk').innerHTML=K.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+<div class="logos mq" style="--t:55s" aria-label="Organisations I've worked with"><div class="tr" id="logos"></div></div>
 
-/* story panel */
-const order=['momentum','sentix','creatorscrew','finfreex',...ex,'indrasetu','campushustle','kmrl','jio','zepto','ecell','assets','dcg','cyc','raftaar','geg','udipi'];
-const ov=document.getElementById('ov'),dr=document.getElementById('dr'),db=document.getElementById('db');let open=null,last=null;
-const ps=a=>(a||[]).map(p=>`<p>${p}</p>`).join('');
-const chap=(t,a)=>a&&a.length?`<div class="chap"><h4>${t}</h4><div>${ps(a)}</div></div>`:'';
-const T={Venture:["The problem","What I built","Where it stands"],Project:["The challenge","What we built","The outcome"],Leadership:["The setting","My part","What it led to"]};
-const render=id=>{const s=by[id];open=id;const n=order.indexOf(id),k=kindOf(s.k),p=KP[k];const t=T[k]||["The context","My role","The impact"];
- dr.style.setProperty('--kc',kc(s.k));
- document.getElementById('dpos').textContent=`${n+1} of ${order.length}`;
- const nx=by[order[(n+1)%order.length]];
- db.innerHTML=`<div class="cov" style="--k1:${p[0]};--k2:${p[1]}"><svg id="csky" aria-hidden="true"></svg><div class="glow"></div>${logo(s)}<div class="kd"><b>${s.k}</b><span>${s.d}</span></div><h2 id="dt">${s.org}</h2><div class="role">${s.role}</div><p class="sub">${s.sub}</p></div>
- <div class="sto">${s.keys&&s.keys.length?`<div class="dk">${s.keys.map(([b,x])=>`<div><b>${b}</b><span>${x}</span></div>`).join('')}</div>`:''}${chap(t[0],s.c)}${chap(t[1],s.r)}${s.q?`<blockquote class="qt">${s.q[0]}<small>${s.q[1]}</small></blockquote>`:''}${chap(t[2],s.i)}${(s.img||[]).map(u=>`<div class="shot"><img src="${u}" alt="${s.org} visual" loading="lazy"></div>`).join('')}${s.skills&&s.skills.length?`<h5>Skills in this story</h5><div class="tg">${s.skills.map(x=>`<span>${x}</span>`).join('')}</div>`:''}${s.links?`<div class="lk">${s.links.map(([x,u])=>`<a href="${u}">${x} ↗</a>`).join('')}</div>`:''}
- <button class="nx" type="button" data-s="${nx.id}">${logo(nx)}<span><small>Up next · ${nx.k}</small><strong>${nx.org.split(',')[0]}</strong></span><span class="ar">→</span></button></div>`;
- stars('csky',60);db.scrollTop=0};
-const show=id=>{if(!by[id])return;if(!open)last=document.activeElement;render(id);ov.classList.add('on');dr.classList.add('on');dr.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('dclose').focus();if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)};
-const hide=()=>{if(!open)return;open=null;ov.classList.remove('on');dr.classList.remove('on');dr.setAttribute('aria-hidden','true');document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search);last&&last.focus&&last.focus()};
-const step=d=>{const n=order.indexOf(open);show(order[(n+d+order.length)%order.length])};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)show(b.dataset.s)});
-ov.addEventListener('click',hide);document.getElementById('dclose').addEventListener('click',hide);
-document.getElementById('dprev').addEventListener('click',()=>step(-1));document.getElementById('dnext').addEventListener('click',()=>step(1));
-document.addEventListener('keydown',e=>{if(!open)return;if(e.key==='Escape')hide();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-const fromHash=()=>{const h=location.hash.slice(1);if(by[h])show(h)};window.addEventListener('hashchange',fromHash);fromHash();
+<section class="band" id="about"><div class="wrap">
+ <div class="about">
+  <figure class="ph2" style="margin:0"><div class="clip"><img src="img/wins/google-office.jpg" alt="Vansh Malik at the Google office" loading="lazy"></div><figcaption class="mono">At Google · AI Day for Startups India 2026</figcaption></figure>
+  <div>
+   <div class="lab mono">01 <b>/</b> About</div>
+   <p class="big-q" id="bigq">Mechanical engineer by degree. Founder by instinct. I turn messy markets into <i class="s grad">clear strategy</i>, and clear strategy into products people actually use.</p>
+   <p class="body rv">I'm a Mechanical Engineering student at Delhi Technological University who builds companies alongside the degree. My work brings together market research, financial modelling, brand strategy and AI workflow automation.</p>
+   <p class="body rv">At Momentum AI I build autonomous voice agents for premium brands. I lead marketing at Sentix Security and I'm co-founding Creator's Crew. On campus I co-head E-Cell DTU and head strategy and research at ASSETS. I'm also a Commonwealth Policy and Diplomacy Fellow, and I'm open to on-site and hybrid roles in New Delhi.</p>
+   <div class="stats">
+    <div class="rv"><b data-count="3">0</b><span>ventures I currently build or lead</span></div>
+    <div class="rv d1"><b data-count="15" data-suf="+">0</b><span>internships and roles since 2025</span></div>
+    <div class="rv d2"><b data-count="500" data-suf="+">0</b><span>DTU students brought onto AI tools</span></div>
+    <div class="rv"><b data-count="12">0</b><span>case, pitch and product podiums</span></div>
+    <div class="rv d1"><b data-count="36" data-pre="₹" data-suf="K">0</b><span>won in prize money in 2026</span></div>
+    <div class="rv d2"><b data-count="22">0</b><span>certificates in the collection</span></div>
+   </div>
+  </div>
+ </div>
+</div></section>
 
-const cp=document.getElementById('cp');
-cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('vansh88a@gmail.com');cp.textContent='Copied ✓'}catch(e){cp.textContent='Copy from below'}setTimeout(()=>cp.textContent='Copy email',2500)});
-}
+<div class="ticker alt mq" style="--t:38s" aria-hidden="true"><div class="tr" id="tick"></div></div>
+
+<section class="band" id="explore"><div class="wrap">
+ <div class="sh"><div><div class="lab mono">02 <b>/</b> Explore</div><h2 data-split>Three ways <i class="s">in.</i></h2></div><p class="rv">The full story, every win with its photos, and every certificate with the work behind it. Each one opens on its own page.</p></div>
+ <div class="doors">
+  <a class="door d1 rv tilt" data-tilt="5" data-cur="view" data-cur-text="OPEN" href="story.html"><div class="bgi"><img src="img/wins/parliament-vansh.jpg" alt=""><img src="img/wins/sih-team.jpg" alt=""><img src="img/wins/google-office.jpg" alt=""></div><div class="top"><span class="num" data-count="19">0</span><span class="go">→</span></div><div><span class="mono" style="color:var(--acc)">Chapters</span><h3>The Story</h3><p>From a first TensorFlow certificate to national champion, month by month.</p></div></a>
+  <a class="door d2 rv d1 tilt" data-tilt="5" data-cur="view" data-cur-text="OPEN" href="wins.html"><div class="bgi"><img src="img/wins/case-union-team.jpg" alt=""><img src="img/wins/elevate-winner.jpg" alt=""><img src="img/wins/budget-room-team.jpg" alt=""></div><div class="top"><span class="num" data-count="20">0</span><span class="go">→</span></div><div><span class="mono lime">Hall of wins</span><h3>Wins Gallery</h3><p>Trophies, cheques, finals and the moments in between.</p></div></a>
+  <a class="door d3 rv d2 tilt" data-tilt="5" data-cur="view" data-cur-text="OPEN" href="certificates.html"><div class="bgi"><img src="img/wins/google-recognition.jpg" alt=""><img src="certificates/thumbs/zyber-appreciation.jpg" alt=""><img src="img/wins/productathon-cert.jpg" alt=""></div><div class="top"><span class="num" data-count="22">0</span><span class="go">→</span></div><div><span class="mono" style="color:var(--cyan)">Collection</span><h3>Certificates</h3><p>Recognitions, competitions and learning, each with the story behind it.</p></div></a>
+ </div>
+</div></section>
+
+<section class="band" id="ventures" style="background:var(--bg2)"><div class="wrap">
+ <div class="sh"><div><div class="lab mono">03 <b>/</b> Ventures</div><h2 data-split>What I'm <i class="s">building.</i></h2></div><p class="rv">Companies I've founded or whose growth I lead. Open any of them for the full story.</p></div>
+ <div class="vg" data-group>
+  <button class="card hx rv tilt" data-tilt="4" data-s="momentum" type="button" style="--k:#8f9cff">
+   <div class="top"><div class="logo"><img src="logos/momentum.png" alt=""></div><div class="meta"><em>Founder and CEO</em>May 2026 to present</div></div>
+   <h3>Momentum AI</h3>
+   <p>Autonomous voice agents for high-AOV D2C brands and premium real estate firms, turning delayed response times into immediate revenue.</p>
+   <div class="kp"><div><b data-count="145" data-suf="×">0</b><span>audience growth for a client</span></div><div><b data-count="25" data-pre="₹" data-suf="K">0</b><span>revenue in the first 60 days</span></div><div><b data-count="35" data-pre="+" data-suf="%">0</b><span>daily throughput at Andaaz Fashion</span></div></div>
+   <span class="more">Read the story</span>
+  </button>
+  <div class="vside" id="vside"></div>
+ </div>
+</div></section>
+
+<section class="hs" id="highlights">
+ <div class="stick">
+  <div class="head"><div><div class="lab mono">04 <b>/</b> Highlights</div><h2 data-split>The <i class="s grad">big</i> nights.</h2></div><a class="btn g hide-m" href="wins.html" data-mag>All 20 wins <span class="ar">→</span></a></div>
+  <div class="rail" id="rail" data-group></div>
+  <div class="bar"><i id="hbar"></i></div>
+ </div>
+</section>
+
+<section class="band" id="experience"><div class="wrap">
+ <div class="sh"><div><div class="lab mono">05 <b>/</b> Experience</div><h2 data-split>Internships <i class="s">&amp;</i> roles.</h2></div><p class="rv">Marketing, research, consulting and product, since 2025. Every row is a story.</p></div>
+ <div class="filt" id="filt" role="group" aria-label="Filter experience"></div>
+ <ul class="xl" id="xl" data-group></ul>
+</div></section>
+
+<section class="band" id="projects" style="background:var(--bg2)"><div class="wrap">
+ <div class="sh"><div><div class="lab mono">06 <b>/</b> Projects</div><h2 data-split>Things I've <i class="s">made.</i></h2></div><p class="rv">Hackathon builds, live product prototypes and published equity research.</p></div>
+ <div class="pg" id="pg" data-group></div>
+</div></section>
+
+<section class="band" id="leadership"><div class="wrap">
+ <div class="sh"><div><div class="lab mono">07 <b>/</b> Leadership</div><h2 data-split>Societies <i class="s">&amp;</i> teams.</h2></div><p class="rv">Where I lead on campus, and beyond it.</p></div>
+ <div class="edu rv"><div><span class="mono">Education</span><b>B.Tech, Mechanical Engineering</b><span>Delhi Technological University · 2025 to 2029</span></div><a class="btn g" href="story.html" data-mag>Follow the timeline <span class="ar">→</span></a></div>
+ <div class="lg" id="lg" data-group></div>
+</div></section>
+
+<section class="band" id="skills" style="padding-top:0"><div class="wrap">
+ <div class="sh"><div><div class="lab mono">08 <b>/</b> Skills</div><h2 data-split>The <i class="s">toolkit.</i></h2></div><p class="rv">Languages: Hindi (native) and English (professional working proficiency).</p></div>
+ <div class="sk" id="sk"></div>
+</div></section>
+
+<section class="band ct" id="contact"></section>
+
+<script src="assets/data.js"></script>
+<script>
+/* home-only rendering (runs before site.js so the motion layer can find everything) */
+(()=>{
+const KPc={Venture:"#8f9cff",Marketing:"#ff8fab",Research:"#5fd3da",Consulting:"#6ee0a8",Product:"#c3a2ff",Project:"#8fb4ff",Leadership:"#c8ceff"};
+const by=Object.fromEntries(S.map(s=>[s.id,s]));
+const lg=s=>s.lg?`<div class="logo"><img src="logos/${s.lg}.png" alt=""></div>`:`<div class="logo"><span>${s.mono}</span></div>`;
+/* name letters */
+document.querySelectorAll('.name .ln').forEach((ln,j)=>{const t=ln.firstChild.textContent;ln.firstChild.replaceWith(...[...t].map((c,i)=>{const s=document.createElement('span');s.className='ch';s.textContent=c;s.style.transitionDelay=(.15+j*.18+i*.05)+'s';return s}))});
+/* logos */
+document.getElementById('logos').innerHTML=S.filter(s=>s.lg).map(s=>`<button type="button" class="it" data-s="${s.id}" tabindex="-1" style="background:none;border:0">${lg(s)}${s.org.split(',')[0]}</button>`).join('');
+/* ticker */
+document.getElementById('tick').innerHTML=["Case Union 4.0 <em>winner</em>","Elevate 2026 <em>winner</em>","The Budget Room <em>1st</em>","BLINDCASE <em>1st</em>","SIH 2026 <em>finalist</em>","DeCyber <em>2nd</em>","Inverto <em>2nd</em>","CaseQuest <em>top 5</em>","Productathon <em>top 5</em>","Marksense <em>3rd</em>"].map(x=>`<span class="it">${x}</span>`).join('');
+/* ventures side */
+const card=(s,cls='')=>`<button class="card rv tilt ${cls}" data-tilt="5" data-s="${s.id}" type="button" style="--k:${KPc[s.k]||'#9aa6ff'}"><div class="top">${lg(s)}<div class="meta"><em>${s.role}</em>${s.d}</div></div><h3>${s.org.split(',')[0]}</h3><p>${s.sub}</p><span class="more">Read the story</span></button>`;
+document.getElementById('vside').innerHTML=['sentix','creatorscrew','finfreex'].map((i,n)=>card(by[i],'d'+(n+1))).join('');
+/* highlights rail */
+const hl=['caseunion','elevate','budgetroom','sih26','blindcase','google','parliament','decyber'].map(id=>W.find(w=>w.id===id));
+document.getElementById('rail').innerHTML=hl.map(w=>`<button class="wcard" type="button" data-w="${w.id}" data-cur="view"><div class="im"><img src="${w.ph[0]}" alt="${w.title}" loading="lazy"><span class="tb">${w.t}</span><div class="cap"><h3>${w.title}</h3><span>${w.org} · ${w.date}</span></div></div></button>`).join('')+`<div class="wcard end"><a href="wins.html">See all<br>20 wins →</a></div>`;
+/* experience */
+const ex=['phoebe','pw','google','zyber','hypotenuse','gyaane','hungeraid','kind','zuno','woohl','rendezvous'];const cats=['All','Marketing','Research','Consulting','Product'];let cur='All';
+const fl=document.getElementById('filt'),xl=document.getElementById('xl');
+const drawX=()=>{fl.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c-f="${c}">${c}<sup>${c==='All'?ex.length:ex.filter(i=>by[i].k===c).length}</sup></button>`).join('');
+ xl.innerHTML=ex.filter(i=>cur==='All'||by[i].k===cur).map(i=>{const s=by[i];return `<li><button type="button" data-s="${i}" style="--k:${KPc[s.k]}">${lg(s)}<div><span class="chip mono ${/present/.test(s.d)?'now':''}">${s.k}</span><h3>${s.org}</h3></div><div class="r">${s.role}</div><div class="d mono">${s.d.split(' · ')[0]}</div></button></li>`}).join('')};
+fl.addEventListener('click',e=>{const b=e.target.closest('[data-c-f]');if(!b)return;cur=b.dataset.cF;drawX()});drawX();
+/* projects */
+const P=[['swiggy','w3','https://curious-gaufre-730751.netlify.app/','img/wins/swiggy.jpg'],['campushustle','w3',null,'img/campushustle.jpg'],['kmrl',''],['jio',''],['zepto','']];
+document.getElementById('pg').innerHTML=`<button class="card big rv" data-s="indrasetu" type="button" style="--k:#8fb4ff"><div style="display:flex;flex-direction:column;gap:16px"><span class="badge">Smart India Hackathon 2026 · Finalist</span><h3>IndraSetu</h3><p style="font-size:17px">An AI decision support system for safe navigation through Antarctic sea ice: ice forecasting, iceberg trajectory prediction and risk-aware routing that keeps working offline.</p><div class="tg">${['Masked ConvLSTM','GRU + XGBoost','Risk-weighted A*','React','Docker'].map(t=>`<span>${t}</span>`).join('')}</div><span class="more">Read the story</span></div><div class="shot clip"><img src="img/wins/sih-team.jpg" alt="Team IndraSetu presenting at Smart India Hackathon 2026" loading="lazy"></div></button>`+
+ P.map(([i,c,live,im],n)=>{const s=by[i];return `<button class="card rv d${n%3} ${c}" data-s="${i}" type="button" style="--k:#8fb4ff">${im?`<div class="shot"><img src="${im}" alt="${s.org}" loading="lazy" onerror="this.parentNode.remove()"></div>`:''}<div class="top">${lg(s)}<div class="meta"><em>${s.role}</em>${s.d}</div></div><h3>${s.org}</h3><p>${s.sub}</p>${live?`<span class="live"><i></i>Live prototype</span>`:''}<span class="more">Read the story</span></button>`}).join('');
+document.getElementById('lg').innerHTML=['ecell','assets','dcg','cyc','raftaar','geg','udipi'].map((i,n)=>card(by[i],'d'+(n%3))).join('');
+const K=[["Marketing and growth",["Performance Marketing","Growth Marketing","Google Ads","Meta Ads","Google Analytics","Positioning","Brand Advocacy","Online Lead Generation","Strategic Outreach","Video Editing"]],["Strategy and finance",["Business Strategy","Pricing Strategy","Mergers and Acquisitions","Equity Research","Financial Analysis","Financial Modelling","Competitive Analysis","Industry Benchmarking","Swing Trading","Strategic Planning"]],["Technology and AI",["Python","Java","JavaScript","HTML","Tailwind CSS","Pandas","NumPy","R","TensorFlow","Keras","SQL","Voice AI","Model Context Protocol","AI Workflow Automation"]],["Engineering",["Computer-Aided Design","AutoCAD","Mechatronics"]],["Leadership",["Team Leadership","Entrepreneurship","Co-creation","Stakeholder Management","Community Engagement","Event Management","Public Speaking","Problem Solving"]]];
+document.getElementById('sk').innerHTML=K.map(([h,l],n)=>`<div class="rv d${n%3}"><h3>${h}<small>${String(l.length).padStart(2,'0')}</small></h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+})();
+</script>
+<script src="assets/site.js"></script>
+<script>
+(()=>{const {$,$$,RM}=VM;
+document.addEventListener('vm:ready',()=>document.body.classList.add('ready'),{once:true});
+if(!document.querySelector('.loader'))document.body.classList.add('ready');
+/* about: words light up as you scroll */
+const q=$('#bigq');const wrap=n=>{[...n.childNodes].forEach(ch=>{if(ch.nodeType===3){const f=document.createDocumentFragment();ch.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='wd';s.textContent=w;f.append(s)});ch.replaceWith(f)}else wrap(ch)})};wrap(q);
+const wds=$$('.wd',q);
+/* horizontal highlights */
+const hs=$('#highlights'),rail=$('#rail'),hbar=$('#hbar');
+const setH=()=>{if(innerWidth<=760){hs.style.removeProperty('--hh');return}const over=rail.scrollWidth-innerWidth;hs.style.setProperty('--hh',(innerHeight+over)+'px')};
+setH();addEventListener('resize',setH);addEventListener('load',setH);
+const frame=()=>{
+ const r=q.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const n=Math.round(p*wds.length);wds.forEach((w,i)=>w.classList.toggle('lit',RM||i<n));
+ if(innerWidth>760){const b=hs.getBoundingClientRect(),tot=hs.offsetHeight-innerHeight,pr=Math.min(1,Math.max(0,-b.top/tot));const over=rail.scrollWidth-innerWidth+0;rail.style.transform=`translate3d(${-pr*over}px,0,0)`;hbar.style.transform=`scaleX(${pr})`}
+ requestAnimationFrame(frame)};frame();
+/* hero parallax */
+if(!RM){const pt=$('.portrait'),nm=$('.name');addEventListener('scroll',()=>{const y=scrollY;if(y>innerHeight)return;pt.style.transform=`translateY(${y*.18}px)`;nm.style.transform=`translateY(${y*.08}px)`;nm.style.opacity=1-y/innerHeight*.9},{passive:true})}
+VM.tilt();VM.counters();
+})();
 </script>
 </body>
 </html>
