@@ -55,7 +55,8 @@
 .gi .ct{display:inline-flex;margin-top:10px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--lime)}
 /* typographic cards (no photo) */
 .gi.ty{background:var(--bg2);border:1px solid var(--line);padding:24px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between}
-.gi.ty::before{content:"";position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from var(--a,0deg),transparent,var(--tc,#9aa6ff) 20%,transparent 40%);opacity:.18;animation:spin 14s linear infinite}
+.gi.ty::before{content:"";position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from 0deg,transparent,var(--tc,#9aa6ff) 20%,transparent 40%);opacity:.16;transition:transform 1.6s var(--ease),opacity .6s}
+.gi.ty:hover::before{transform:rotate(140deg);opacity:.3}
 .gi.ty .big{font:900 clamp(90px,10vw,150px)/.8 var(--display);letter-spacing:-.07em;color:var(--tc,var(--ink));margin:24px 0 10px}
 .gi.ty .cap{position:static}
 .gi.ty .rk{position:static;align-self:flex-start}
@@ -88,8 +89,8 @@
  <div class="feat">
   <div class="collage" data-cur="view" data-cur-text="OPEN" data-w="caseunion" role="button" tabindex="0" aria-label="Open the Case Union 4.0 story">
    <div class="clip a"><img src="img/wins/case-union-frame.jpg" alt="Vansh Malik with teammates and the Case Union 4.0 winner's cheque"></div>
-   <div class="p b rv d2"><img src="img/wins/case-union-team.jpg" alt="The winning team with the trophy" loading="lazy"></div>
-   <div class="p c rv d3"><img src="img/wins/case-union-trio.jpg" alt="Holding the Case Union 4.0 trophy" loading="lazy"></div>
+   <div class="p b rv d2"><img src="img/wins/case-union-team.jpg" alt="The winning team with the trophy" loading="lazy" decoding="async"></div>
+   <div class="p c rv d3"><img src="img/wins/case-union-trio.jpg" alt="Holding the Case Union 4.0 trophy" loading="lazy" decoding="async"></div>
    <div class="cheque rv d4"><small>Winner's cheque</small>₹25,000</div>
   </div>
   <div>
@@ -122,7 +123,7 @@ const cats=['All','Winner','Podium','Finalist','Recognition','Moments'];
 document.getElementById('tick').innerHTML=L.filter(w=>w.cat!=='Moments').map(w=>`<span class="it">${w.title} <em>${w.t.toLowerCase()}</em></span>`).join('');
 const gal=document.getElementById('gal');
 gal.innerHTML=L.map((w,i)=>{const n=String(i+1).padStart(2,'0');
- if(w.ph&&w.ph.length)return `<button class="gi rv tilt" data-tilt="6" data-cat="${w.cat}" data-w="${w.id}" data-cur="view" type="button"><div class="im"><img src="${w.ph[0]}" alt="${w.title}" loading="lazy"></div><span class="rk">${w.t}</span><span class="n">${n} · ${w.ph.length} photo${w.ph.length>1?'s':''}</span><div class="cap">${w.lg?`<span class="lgs" style="margin-bottom:12px"><img src="logos/${w.lg}.png" alt=""></span>`:''}<h3>${w.title}</h3><span class="o">${w.org} · ${w.date}</span>${w.prize?`<span class="ct">${w.prize}</span>`:''}</div></button>`;
+ if(w.ph&&w.ph.length)return `<button class="gi rv tilt" data-tilt="6" data-cat="${w.cat}" data-w="${w.id}" data-cur="view" type="button"><div class="im"><img src="${w.ph[0]}" alt="${w.title}" loading="lazy" decoding="async"></div><span class="rk">${w.t}</span><span class="n">${n} · ${w.ph.length} photo${w.ph.length>1?'s':''}</span><div class="cap">${w.lg?`<span class="lgs" style="margin-bottom:12px"><img src="logos/${w.lg}.png" alt=""></span>`:''}<h3>${w.title}</h3><span class="o">${w.org} · ${w.date}</span>${w.prize?`<span class="ct">${w.prize}</span>`:''}</div></button>`;
  return `<button class="gi ty rv tilt" data-tilt="6" data-cat="${w.cat}" data-w="${w.id}" type="button" style="--tc:${TC[w.cat]}"><span class="rk">${w.cat}</span>${w.lg?`<span class="lgs" style="position:absolute;right:20px;top:20px"><img src="logos/${w.lg}.png" alt=""></span>`:`<span class="n">${n}</span>`}<div class="big">${w.t}</div><div class="cap"><h3>${w.title}</h3><span class="o">${w.org} · ${w.date}</span><div class="sub">${w.sub}</div></div></button>`}).join('');
 const fl=document.getElementById('filt');let cur='All';
 const draw=()=>{fl.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-f="${c}">${c}<sup>${c==='All'?L.length:L.filter(w=>w.cat===c).length}</sup></button>`).join('');

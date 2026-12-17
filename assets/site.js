@@ -8,7 +8,10 @@ const by=Object.fromEntries(S.map(s=>[s.id,s]));
 const wby=Object.fromEntries(W.map(w=>[w.id,w]));
 const cby=Object.fromEntries(C.map(c=>[c.id,c]));
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-window.VM={by,wby,cby,$,$$,RM,esc};
+window.VM={by,wby,cby,$,$$,RM,esc,lastScroll:0};
+/* one rAF per frame for every scroll-driven effect */
+const SF=[];let sq=false;const runS=()=>{sq=false;SF.forEach(f=>f())};const reqS=()=>{if(!sq){sq=true;requestAnimationFrame(runS)}};
+addEventListener('scroll',()=>{window.VM.lastScroll=performance.now();reqS()},{passive:true});addEventListener('resize',reqS);window.VM.onScroll=f=>{SF.push(f);reqS()};
 
 /* ---------- chrome: nav, menu, curtain, cursor, progress ---------- */
 const NAV=[['index.html','Home','home'],['story.html','Story','story',T.length],['wins.html','Wins','wins',W.length],['certificates.html','Certificates','certs',C.length]];
@@ -50,13 +53,14 @@ const nav=$('#nav'),prog=$('#prog');let ly=0;
 const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
  prog.style.transform=`scaleX(${h>0?y/h:0})`;nav.classList.toggle('solid',y>40);
  const hd=y>ly&&y>400&&!document.documentElement.classList.contains('menu-open');if(Math.abs(y-ly)>2){nav.classList.toggle('hide',hd);document.documentElement.classList.toggle('nav-hidden',hd)}ly=y};
-addEventListener('scroll',onScroll,{passive:true});onScroll();
+window.VM.onScroll(onScroll);
 
 /* cursor */
 if(FINE&&!RM){document.documentElement.classList.add('has-cur');
  const c=$('.cur'),d=$('.cur-dot');let mx=-100,my=-100,cx=-100,cy=-100;
  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;d.style.transform=`translate3d(${mx}px,${my}px,0)`},{passive:true});
- const loop=()=>{cx+=(mx-cx)*.18;cy+=(my-cy)*.18;c.style.transform=`translate3d(${cx}px,${cy}px,0)`;requestAnimationFrame(loop)};loop();
+ let run=false;const loop=()=>{cx+=(mx-cx)*.2;cy+=(my-cy)*.2;c.style.transform=`translate3d(${cx}px,${cy}px,0)`;if(Math.abs(mx-cx)+Math.abs(my-cy)>.3)requestAnimationFrame(loop);else run=false};
+ addEventListener('mousemove',()=>{if(!run){run=true;requestAnimationFrame(loop)}},{passive:true});
  document.addEventListener('mouseover',e=>{const v=e.target.closest('[data-cur=view]'),h=e.target.closest('a,button,[data-s],[data-w],[data-c]');
   c.classList.toggle('view',!!v);c.classList.toggle('hov',!v&&!!h);if(v)c.querySelector('span').textContent=v.dataset.curText||'VIEW'});
  document.addEventListener('mouseleave',()=>{mx=my=-100})}
@@ -85,29 +89,35 @@ window.VM.magnet=root=>{if(!FINE||RM)return;$$('[data-mag]',root||document).forE
 
 /* 3D tilt */
 window.VM.tilt=root=>{if(!FINE||RM)return;$$('.tilt',root||document).forEach(el=>{if(el._t)return;el._t=1;const m=+el.dataset.tilt||8;if(!el.querySelector('.glare'))el.insertAdjacentHTML('beforeend','<span class="glare"></span>');
- el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.style.transition='transform .12s';el.style.transform=`perspective(900px) rotateX(${(.5-y)*m}deg) rotateY(${(x-.5)*m}deg) translateZ(0)`;el.style.setProperty('--gx',x*100+'%');el.style.setProperty('--gy',y*100+'%')});
- el.addEventListener('mouseleave',()=>{el.style.transition='';el.style.transform=''})})};window.VM.tilt();
+ let r,pend=0,ev;el.addEventListener('mouseenter',()=>{r=el.getBoundingClientRect();el.style.willChange='transform'});el.addEventListener('mousemove',e=>{ev=e;if(pend)return;pend=requestAnimationFrame(()=>{pend=0;if(!r)r=el.getBoundingClientRect();const x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;el.style.transition='transform .12s';el.style.transform=`perspective(900px) rotateX(${(.5-y)*m}deg) rotateY(${(x-.5)*m}deg)`;el.style.setProperty('--gx',x*100+'%');el.style.setProperty('--gy',y*100+'%')})});
+ el.addEventListener('mouseleave',()=>{r=null;el.style.transition='';el.style.transform='';el.style.willChange=''})})};window.VM.tilt();
 
 /* marquee: duplicate track for a seamless loop */
 $$('.mq').forEach(m=>{const t=m.querySelector('.tr');if(t){const c=t.cloneNode(true);c.setAttribute('aria-hidden','true');m.append(c)}});
 
 /* velocity skew on tickers */
-if(!RM){let last=scrollY,v=0;const tk=$$('.ticker .tr');const sk=()=>{const y=scrollY;v+=((y-last)-v)*.12;last=y;const s=Math.max(-8,Math.min(8,v*.25));tk.forEach(t=>t.style.setProperty('transform',null));tk.forEach(t=>t.parentElement.style.setProperty('--sk',s+'deg'));$$('.ticker').forEach(t=>t.style.transform=(t.classList.contains('alt')?'rotate(-2deg) scale(1.04) ':'')+`skewX(${-s}deg)`);requestAnimationFrame(sk)};if(tk.length)sk()}
+if(!RM){const tks=$$('.ticker');if(tks.length){let last=scrollY,v=0,on=false;
+ const sk=()=>{const y=scrollY;v+=((y-last)-v)*.15;last=y;const s=Math.max(-7,Math.min(7,v*.22));tks.forEach(k=>k.style.transform=(k.classList.contains('alt')?'rotate(-2deg) scale(1.04) ':'')+`skewX(${(-s).toFixed(2)}deg)`);
+  if(Math.abs(v)>.05)requestAnimationFrame(sk);else{on=false;v=0}};
+ addEventListener('scroll',()=>{if(!on){on=true;last=scrollY;requestAnimationFrame(sk)}},{passive:true})}}
 
 /* ---------- star field canvas ---------- */
-window.VM.stars=(cv,o={})=>{if(!cv)return;const ctx=cv.getContext('2d');let W2,H2,P=[],dpr=Math.min(2,devicePixelRatio||1),mx=-999,my=-999,vis=true;
+window.VM.stars=(cv,o={})=>{if(!cv)return;const ctx=cv.getContext('2d',{alpha:true});let W2,H2,P=[],dpr=1,mx=-999,my=-999,vis=false,raf=0,lt=0;
  const N=o.n||140,link=o.link!==false,col=o.col||'200,206,255';
  const size=()=>{const r=cv.getBoundingClientRect();W2=r.width;H2=r.height;cv.width=W2*dpr;cv.height=H2*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-  P=Array.from({length:Math.round(N*Math.min(1.4,W2/1200))},()=>({x:Math.random()*W2,y:Math.random()*H2,z:Math.random()*1+.2,vx:(Math.random()-.5)*.12,vy:(Math.random()-.5)*.12,t:Math.random()*6}))};
- size();addEventListener('resize',size);
+  P=Array.from({length:Math.round(N*Math.min(1.1,Math.max(.45,W2/1300)))},()=>({x:Math.random()*W2,y:Math.random()*H2,z:Math.random()*1+.2,vx:(Math.random()-.5)*.12,vy:(Math.random()-.5)*.12,t:Math.random()*6}))};
+ size();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,150)});
  cv.parentElement.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});cv.parentElement.addEventListener('mouseleave',()=>{mx=my=-999});
- new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(cv);
- const draw=t=>{requestAnimationFrame(draw);if(!vis)return;ctx.clearRect(0,0,W2,H2);
-  for(const p of P){if(!RM){p.x+=p.vx*p.z+(scrollY*0);p.y+=p.vy*p.z;const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<140){p.x+=dx/d*.9;p.y+=dy/d*.9}}
-   if(p.x<0)p.x=W2;if(p.x>W2)p.x=0;if(p.y<0)p.y=H2;if(p.y>H2)p.y=0;
-   const a=.35+.55*Math.abs(Math.sin(t*.0012+p.t));ctx.fillStyle=`rgba(${col},${a*p.z})`;ctx.beginPath();ctx.arc(p.x,p.y,p.z*1.15,0,7);ctx.fill()}
-  if(link&&mx>-999){ctx.lineWidth=.6;for(const p of P){const d=Math.hypot(p.x-mx,p.y-my);if(d<200){ctx.strokeStyle=`rgba(${col},${(1-d/200)*.5})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mx,my);ctx.stroke()}}}
- };requestAnimationFrame(draw)};
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(draw)}).observe(cv);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&vis&&!raf)raf=requestAnimationFrame(draw)});
+ const draw=t=>{raf=0;if(!vis||document.hidden)return;raf=requestAnimationFrame(draw);if(t-lt<40||performance.now()-window.VM.lastScroll<180)return;lt=t;ctx.clearRect(0,0,W2,H2);
+  const B=[[],[],[],[]];
+  for(const p of P){if(!RM){p.x+=p.vx*p.z;p.y+=p.vy*p.z;if(mx>-999){const dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;if(d2<19600){const d=Math.sqrt(d2)||1;p.x+=dx/d*.9;p.y+=dy/d*.9}}}
+   if(p.x<0)p.x=W2;else if(p.x>W2)p.x=0;if(p.y<0)p.y=H2;else if(p.y>H2)p.y=0;
+   B[Math.min(3,(((.35+.55*Math.abs(Math.sin(t*.0012+p.t)))*p.z)*3.2)|0)].push(p)}
+  for(let b=0;b<4;b++){ctx.fillStyle=`rgba(${col},${.22+b*.24})`;for(const p of B[b]){const s=p.z*1.9;ctx.fillRect(p.x-s/2,p.y-s/2,s,s)}}
+  if(link&&mx>-999){ctx.lineWidth=.6;ctx.strokeStyle=`rgba(${col},.28)`;ctx.beginPath();for(const p of P){const dx=p.x-mx,dy=p.y-my;if(dx*dx+dy*dy<32400){ctx.moveTo(p.x,p.y);ctx.lineTo(mx,my)}}ctx.stroke()}
+ };if(RM){vis=true;requestAnimationFrame(draw);setTimeout(()=>vis=false,100)}};
 $$('canvas[data-stars]').forEach(c=>window.VM.stars(c,{n:+c.dataset.stars||140}));
 
 /* ---------- story panel ---------- */
@@ -119,7 +129,7 @@ const ov=$('#ov'),dr=$('#dr'),db=$('#db');let cur=null,list=[],lastFocus=null;
 const ps=a=>(a||[]).map(p=>`<p>${p}</p>`).join('');
 const chap=(t,a)=>a&&a.length?`<div class="chap"><h4>${t}</h4><div>${ps(a)}</div></div>`:'';
 const keys=k=>k&&k.length?`<div class="dk">${k.map(([b,x])=>`<div><b>${b}</b><span>${x}</span></div>`).join('')}</div>`:'';
-const viewer=ph=>!ph||!ph.length?'':`<div class="mv" data-i="0"><div class="bg" style="background-image:url('${ph[0]}')"></div>${ph.map((u,i)=>`<img src="${u}" alt="" class="${i?'':'on'}" ${i?'loading="lazy"':''}>`).join('')}${ph.length>1?`<button class="nv p" type="button" aria-label="Previous photo">←</button><button class="nv n" type="button" aria-label="Next photo">→</button><div class="dots">${ph.map((_,i)=>`<button type="button" aria-label="Photo ${i+1}" class="${i?'':'on'}" data-i="${i}"></button>`).join('')}</div>`:''}</div>`;
+const viewer=ph=>!ph||!ph.length?'':`<div class="mv" data-i="0"><div class="bg" style="background-image:url('${ph[0]}')"></div>${ph.map((u,i)=>`<img src="${u}" alt="" class="${i?'':'on'}" ${i?'loading="lazy" decoding="async"':''}>`).join('')}${ph.length>1?`<button class="nv p" type="button" aria-label="Previous photo">←</button><button class="nv n" type="button" aria-label="Next photo">→</button><div class="dots">${ph.map((_,i)=>`<button type="button" aria-label="Photo ${i+1}" class="${i?'':'on'}" data-i="${i}"></button>`).join('')}</div>`:''}</div>`;
 const relBtn=(type,id)=>{if(type==='s'&&by[id])return `<a class="o" href="#s-${id}" data-open="s:${id}">Read the full story →</a>`;if(type==='w'&&wby[id])return `<a class="o" href="#w-${id}" data-open="w:${id}">See the win →</a>`;if(type==='c'&&cby[id])return `<a class="o" href="#c-${id}" data-open="c:${id}">See the certificate →</a>`;return ''};
 const certsFor=(k,id)=>C.filter(c=>(k==='s'&&c.story_id===id)||(k==='w'&&c.win===id));
 const winsFor=id=>W.filter(w=>w.story_id===id);
@@ -129,7 +139,7 @@ const R={
   const cs=certsFor('s',id),ws=winsFor(id);
   return `<div class="cov" style="--k1:${p[0]};--k2:${p[1]}">${lg(s)}<div class="kd mono"><b>${s.k}</b><span>${s.d}</span></div><h2 id="dt">${s.org}</h2><div class="role">${s.role}</div><p class="sub">${s.sub}</p></div>
   <div class="sto" style="--kc:${p[0]}">${keys(s.keys)}${chap(T3[0],s.c)}${chap(T3[1],s.r)}${s.q?`<blockquote class="qt">${s.q[0]}<small>${s.q[1]}</small></blockquote>`:''}${chap(T3[2],s.i)}
-  ${(s.img||[]).length?`<div class="shots">${s.img.map(u=>`<img src="${u}" alt="${esc(s.org)}" loading="lazy">`).join('')}</div>`:''}
+  ${(s.img||[]).length?`<div class="shots">${s.img.map(u=>`<img src="${u}" alt="${esc(s.org)}" loading="lazy" decoding="async">`).join('')}</div>`:''}
   ${s.skills?`<h5>Skills in this story</h5><div class="tg">${s.skills.map(x=>`<span>${x}</span>`).join('')}</div>`:''}
   <div class="lk">${(s.links||[]).map(([x,u])=>`<a href="${u}" target="_blank" rel="noopener">${x} ↗</a>`).join('')}${cs.map(c=>relBtn('c',c.id)).join('')}${ws.map(w=>relBtn('w',w.id)).join('')}</div></div>`},
  w:id=>{const w=wby[id];const cs=certsFor('w',id);

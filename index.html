@@ -18,18 +18,18 @@
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) 28px;overflow:hidden;isolation:isolate}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.aur{position:absolute;inset:-30% -20% auto;height:90%;z-index:-3;background:radial-gradient(40% 50% at 25% 45%,rgba(90,110,255,.38),transparent 70%),radial-gradient(35% 45% at 75% 35%,rgba(180,120,255,.28),transparent 70%),radial-gradient(30% 40% at 55% 70%,rgba(80,220,210,.16),transparent 70%);filter:blur(40px);animation:aur 20s ease-in-out infinite alternate}
+.aur{position:absolute;inset:-30% -20% auto;height:90%;z-index:-3;background:radial-gradient(45% 55% at 25% 45%,rgba(90,110,255,.34),transparent 72%),radial-gradient(40% 50% at 75% 35%,rgba(180,120,255,.24),transparent 72%),radial-gradient(35% 45% at 55% 70%,rgba(80,220,210,.14),transparent 72%);will-change:transform;animation:aur 20s ease-in-out infinite alternate}
 @keyframes aur{to{transform:translate(8%,6%) scale(1.15) rotate(6deg)}}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end;max-width:var(--max);margin:0 auto;width:100%}
 .kick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
-.kick span{border:1px solid var(--line2);border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.03);backdrop-filter:blur(8px)}
+.kick span{border:1px solid var(--line2);border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.03)}
 .kick span b{color:var(--lime);font-weight:500}
 .name{font:900 clamp(76px,15vw,250px)/.8 var(--display);letter-spacing:-.07em;margin:0;text-transform:uppercase}
 .name .ln{display:block;overflow:hidden;padding-bottom:.04em}
 .name .ln:nth-child(2){padding-left:clamp(40px,9vw,170px)}
 .name .ch{display:inline-block;transform:translateY(105%);transition:transform 1.3s var(--ease)}
 .ready .name .ch{transform:none}
-.name .ln:nth-child(2) .ch{background:linear-gradient(100deg,#fff 0%,var(--acc) 35%,var(--acc2) 65%,#ffb6d9 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:300% 100%;background-attachment:fixed}
+.name .ln:nth-child(2) .ch{background:linear-gradient(100deg,#fff 0%,var(--acc) 35%,var(--acc2) 65%,#ffb6d9 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .name i.s{font-size:.42em;letter-spacing:-.02em;text-transform:none;vertical-align:.95em;margin-left:.15em;color:var(--lime);display:inline-block;opacity:0;transform:rotate(-12deg) scale(.6);transition:all 1s var(--ease) 1s}
 .ready .name i.s{opacity:1;transform:rotate(-8deg)}
 .lede{font-size:clamp(18px,1.5vw,21px);line-height:1.5;color:#cdd0f0;max-width:46ch;margin:26px 0 30px}
@@ -44,7 +44,7 @@
 .badge-r{position:absolute;left:-58px;top:-40px;width:132px;height:132px;z-index:3}
 .badge-r svg{width:100%;height:100%;animation:spin 18s linear infinite}
 .badge-r b{position:absolute;inset:0;display:grid;place-items:center;font-size:28px;color:var(--lime)}
-.chipf{position:absolute;z-index:3;background:rgba(10,12,30,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:12px 16px;box-shadow:0 20px 50px -16px rgba(0,0,0,.6);animation:float 6s ease-in-out infinite;text-decoration:none}
+.chipf{position:absolute;z-index:3;background:rgba(14,17,42,.88);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:12px 16px;box-shadow:0 20px 50px -16px rgba(0,0,0,.6);animation:float 6s ease-in-out infinite;text-decoration:none}
 .chipf b{display:block;font:800 26px/1 var(--display);letter-spacing:-.04em}.chipf small{display:block;color:var(--mute);font-size:12.5px;margin-top:4px;white-space:nowrap}
 .chipf.c1{right:-34px;top:16%}.chipf.c2{left:-70px;bottom:22%;animation-delay:-2s}.chipf.c3{right:-20px;bottom:-14px;animation-delay:-4s;background:var(--lime);color:#05060d;border:0}.chipf.c3 small{color:#2a2f10}
 @keyframes float{50%{transform:translateY(-12px)}}
@@ -209,7 +209,7 @@
 
 <section class="band" id="about"><div class="wrap">
  <div class="about">
-  <figure class="ph2" style="margin:0"><div class="clip"><img src="img/wins/google-office.jpg" alt="Vansh Malik at the Google office" loading="lazy"></div><figcaption class="mono">At Google · AI Day for Startups India 2026</figcaption></figure>
+  <figure class="ph2" style="margin:0"><div class="clip"><img src="img/wins/google-office.jpg" alt="Vansh Malik at the Google office" loading="lazy" decoding="async"></div><figcaption class="mono">At Google · AI Day for Startups India 2026</figcaption></figure>
   <div>
    <div class="lab mono">01 <b>/</b> About</div>
    <p class="big-q" id="bigq">Mechanical engineer by degree. Founder by instinct. I turn messy markets into <i class="s grad">clear strategy</i>, and clear strategy into products people actually use.</p>
@@ -303,7 +303,7 @@ const card=(s,cls='')=>`<button class="card rv tilt ${cls}" data-tilt="5" data-s
 document.getElementById('vside').innerHTML=['sentix','creatorscrew','finfreex'].map((i,n)=>card(by[i],'d'+(n+1))).join('');
 /* highlights rail */
 const hl=['caseunion','elevate','budgetroom','sih26','blindcase','google','parliament','decyber'].map(id=>W.find(w=>w.id===id));
-document.getElementById('rail').innerHTML=hl.map(w=>`<button class="wcard" type="button" data-w="${w.id}" data-cur="view"><div class="im"><img src="${w.ph[0]}" alt="${w.title}" loading="lazy"><span class="tb">${w.t}</span><div class="cap">${w.lg?`<span class="lgs" style="margin-bottom:12px"><img src="logos/${w.lg}.png" alt=""></span>`:''}<h3>${w.title}</h3><span>${w.org} · ${w.date}</span></div></div></button>`).join('')+`<div class="wcard end"><a href="wins.html">See all<br>20 wins →</a></div>`;
+document.getElementById('rail').innerHTML=hl.map(w=>`<button class="wcard" type="button" data-w="${w.id}" data-cur="view"><div class="im"><img src="${w.ph[0]}" alt="${w.title}" loading="lazy" decoding="async"><span class="tb">${w.t}</span><div class="cap">${w.lg?`<span class="lgs" style="margin-bottom:12px"><img src="logos/${w.lg}.png" alt=""></span>`:''}<h3>${w.title}</h3><span>${w.org} · ${w.date}</span></div></div></button>`).join('')+`<div class="wcard end"><a href="wins.html">See all<br>20 wins →</a></div>`;
 /* experience */
 const ex=['phoebe','pw','google','zyber','hypotenuse','gyaane','hungeraid','kind','zuno','woohl','rendezvous'];const cats=['All','Marketing','Research','Consulting','Product'];let cur='All';
 const fl=document.getElementById('filt'),xl=document.getElementById('xl');
@@ -312,8 +312,8 @@ const drawX=()=>{fl.innerHTML=cats.map(c=>`<button type="button" aria-pressed="$
 fl.addEventListener('click',e=>{const b=e.target.closest('[data-c-f]');if(!b)return;cur=b.dataset.cF;drawX()});drawX();
 /* projects */
 const P=[['swiggy','w3','https://curious-gaufre-730751.netlify.app/','img/wins/swiggy.jpg'],['campushustle','w3',null,'img/campushustle.jpg'],['kmrl',''],['jio',''],['zepto','']];
-document.getElementById('pg').innerHTML=`<button class="card big rv" data-s="indrasetu" type="button" style="--k:#8fb4ff"><div style="display:flex;flex-direction:column;gap:16px"><span class="badge">Smart India Hackathon 2026 · Finalist</span><h3>IndraSetu</h3><p style="font-size:17px">An AI decision support system for safe navigation through Antarctic sea ice: ice forecasting, iceberg trajectory prediction and risk-aware routing that keeps working offline.</p><div class="tg">${['Masked ConvLSTM','GRU + XGBoost','Risk-weighted A*','React','Docker'].map(t=>`<span>${t}</span>`).join('')}</div><span class="more">Read the story</span></div><div class="shot clip"><img src="img/wins/sih-team.jpg" alt="Team IndraSetu presenting at Smart India Hackathon 2026" loading="lazy"></div></button>`+
- P.map(([i,c,live,im],n)=>{const s=by[i];return `<button class="card rv d${n%3} ${c}" data-s="${i}" type="button" style="--k:#8fb4ff">${im?`<div class="shot"><img src="${im}" alt="${s.org}" loading="lazy" onerror="this.parentNode.remove()"></div>`:''}<div class="top">${lg(s)}<div class="meta"><em>${s.role}</em>${s.d}</div></div><h3>${s.org}</h3><p>${s.sub}</p>${live?`<span class="live"><i></i>Live prototype</span>`:''}<span class="more">Read the story</span></button>`}).join('');
+document.getElementById('pg').innerHTML=`<button class="card big rv" data-s="indrasetu" type="button" style="--k:#8fb4ff"><div style="display:flex;flex-direction:column;gap:16px"><span class="badge">Smart India Hackathon 2026 · Finalist</span><h3>IndraSetu</h3><p style="font-size:17px">An AI decision support system for safe navigation through Antarctic sea ice: ice forecasting, iceberg trajectory prediction and risk-aware routing that keeps working offline.</p><div class="tg">${['Masked ConvLSTM','GRU + XGBoost','Risk-weighted A*','React','Docker'].map(t=>`<span>${t}</span>`).join('')}</div><span class="more">Read the story</span></div><div class="shot clip"><img src="img/wins/sih-team.jpg" alt="Team IndraSetu presenting at Smart India Hackathon 2026" loading="lazy" decoding="async"></div></button>`+
+ P.map(([i,c,live,im],n)=>{const s=by[i];return `<button class="card rv d${n%3} ${c}" data-s="${i}" type="button" style="--k:#8fb4ff">${im?`<div class="shot"><img src="${im}" alt="${s.org}" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></div>`:''}<div class="top">${lg(s)}<div class="meta"><em>${s.role}</em>${s.d}</div></div><h3>${s.org}</h3><p>${s.sub}</p>${live?`<span class="live"><i></i>Live prototype</span>`:''}<span class="more">Read the story</span></button>`}).join('');
 document.getElementById('lg').innerHTML=['ecell','assets','dcg','cyc','raftaar','geg','udipi'].map((i,n)=>card(by[i],'d'+(n%3))).join('');
 const K=[["Marketing and growth",["Performance Marketing","Growth Marketing","Google Ads","Meta Ads","Google Analytics","Positioning","Brand Advocacy","Online Lead Generation","Strategic Outreach","Video Editing"]],["Strategy and finance",["Business Strategy","Pricing Strategy","Mergers and Acquisitions","Equity Research","Financial Analysis","Financial Modelling","Competitive Analysis","Industry Benchmarking","Swing Trading","Strategic Planning"]],["Technology and AI",["Python","Java","JavaScript","HTML","Tailwind CSS","Pandas","NumPy","R","TensorFlow","Keras","SQL","Voice AI","Model Context Protocol","AI Workflow Automation"]],["Engineering",["Computer-Aided Design","AutoCAD","Mechatronics"]],["Leadership",["Team Leadership","Entrepreneurship","Co-creation","Stakeholder Management","Community Engagement","Event Management","Public Speaking","Problem Solving"]]];
 document.getElementById('sk').innerHTML=K.map(([h,l],n)=>`<div class="rv d${n%3}"><h3>${h}<small>${String(l.length).padStart(2,'0')}</small></h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
@@ -326,17 +326,17 @@ document.addEventListener('vm:ready',()=>document.body.classList.add('ready'),{o
 if(!document.querySelector('.loader'))document.body.classList.add('ready');
 /* about: words light up as you scroll */
 const q=$('#bigq');const wrap=n=>{[...n.childNodes].forEach(ch=>{if(ch.nodeType===3){const f=document.createDocumentFragment();ch.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='wd';s.textContent=w;f.append(s)});ch.replaceWith(f)}else wrap(ch)})};wrap(q);
-const wds=$$('.wd',q);
+const wds=$$('.wd',q);let lastN=-1;
 /* horizontal highlights */
 const hs=$('#highlights'),rail=$('#rail'),hbar=$('#hbar');
 const setH=()=>{if(innerWidth<=760){hs.style.removeProperty('--hh');return}const over=rail.scrollWidth-innerWidth;hs.style.setProperty('--hh',(innerHeight+over)+'px')};
 setH();addEventListener('resize',setH);addEventListener('load',setH);
 const frame=()=>{
- const r=q.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const n=Math.round(p*wds.length);wds.forEach((w,i)=>w.classList.toggle('lit',RM||i<n));
+ const r=q.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const n=RM?wds.length:Math.round(p*wds.length);if(n!==lastN){wds.forEach((w,i)=>w.classList.toggle('lit',i<n));lastN=n}
  if(innerWidth>760){const b=hs.getBoundingClientRect(),tot=hs.offsetHeight-innerHeight,pr=Math.min(1,Math.max(0,-b.top/tot));const over=rail.scrollWidth-innerWidth+0;rail.style.transform=`translate3d(${-pr*over}px,0,0)`;hbar.style.transform=`scaleX(${pr})`}
- requestAnimationFrame(frame)};frame();
+ };VM.onScroll(frame);
 /* hero parallax */
-if(!RM){const pt=$('.portrait'),nm=$('.name');addEventListener('scroll',()=>{const y=scrollY;if(y>innerHeight)return;pt.style.transform=`translateY(${y*.18}px)`;nm.style.transform=`translateY(${y*.08}px)`;nm.style.opacity=1-y/innerHeight*.9},{passive:true})}
+if(!RM){const pt=$('.portrait'),nm=$('.name');let was=-1;VM.onScroll(()=>{const y=Math.min(scrollY,innerHeight);if(y===was)return;was=y;pt.style.transform=`translate3d(0,${y*.18}px,0)`;nm.style.transform=`translate3d(0,${y*.08}px,0)`;nm.style.opacity=1-y/innerHeight*.9})}
 VM.tilt();VM.counters();
 })();
 </script>
