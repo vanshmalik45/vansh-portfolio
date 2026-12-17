@@ -9,7 +9,8 @@
 <meta property="og:description" content="Founder of Momentum AI. National case competition winner. SIH 2026 finalist. DTU.">
 <meta property="og:image" content="img/wins/case-union-frame.jpg">
 <meta name="theme-color" content="#05060d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23f1f2ff'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%2305060d'%3EVM%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="img/avatar.jpg">
+<link rel="apple-touch-icon" href="img/avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -56,7 +57,8 @@
 @media(max-width:900px){.hgrid{grid-template-columns:1fr}.portrait{order:-1;justify-self:center;width:min(62vw,300px);margin:10px 0 30px}.chipf.c2{left:-40px}.chipf.c1{right:-26px}.badge-r{left:-34px;top:-26px;width:100px;height:100px}.hfoot .hide-m{display:none}}
 
 /* logos */
-.logos{padding:30px 0;border-bottom:1px solid var(--line)}
+.logos{padding:34px 0;border-bottom:1px solid var(--line)}
+.lgl{text-align:center;color:var(--dim);margin:0 0 16px}
 .logos .tr{gap:48px;padding-right:48px;align-items:center}
 .logos .it{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--mute);white-space:nowrap;transition:color .3s}
 .logos .it:hover{color:var(--ink)}.logos .logo{width:40px;height:40px;border-radius:11px}
@@ -203,7 +205,7 @@
  <div class="hfoot mono"><span class="sc"><i></i>Scroll</span><span class="hide-m">Currently: <span class="rot"><span>Building Momentum AI</span><span>Leading marketing at Sentix</span><span>Co-heading E-Cell DTU</span><span>Heading research at ASSETS</span></span></span><span>New Delhi, India</span></div>
 </section>
 
-<div class="logos mq" style="--t:55s" aria-label="Organisations I've worked with"><div class="tr" id="logos"></div></div>
+<div class="logos"><p class="mono lgl">Where I've worked, led and built</p><div class="mq" style="--t:60s" aria-label="Organisations I've worked with"><div class="tr" id="logos"></div></div><p class="mono lgl" style="margin-top:22px">Where I've competed and been recognised</p><div class="mq rev" style="--t:50s" aria-label="Competitions and hosts"><div class="tr" id="logos2"></div></div></div>
 
 <section class="band" id="about"><div class="wrap">
  <div class="about">
@@ -292,7 +294,8 @@ const lg=s=>s.lg?`<div class="logo"><img src="logos/${s.lg}.png" alt=""></div>`:
 /* name letters */
 document.querySelectorAll('.name .ln').forEach((ln,j)=>{const t=ln.firstChild.textContent;ln.firstChild.replaceWith(...[...t].map((c,i)=>{const s=document.createElement('span');s.className='ch';s.textContent=c;s.style.transitionDelay=(.15+j*.18+i*.05)+'s';return s}))});
 /* logos */
-document.getElementById('logos').innerHTML=S.filter(s=>s.lg).map(s=>`<button type="button" class="it" data-s="${s.id}" tabindex="-1" style="background:none;border:0">${lg(s)}${s.org.split(',')[0]}</button>`).join('');
+document.getElementById('logos2').innerHTML=[['mastersunion',"Masters' Union"],['aerostar','Aerostar Helmets'],['sih','Smart India Hackathon'],['esummit','E-Summit, IIT Roorkee'],['et','The Economic Times'],['mesa','Mesa School of Business'],['google','Google for Developers'],['brainwave','brAInwave 2.0'],['aims','AIMS-DTU'],['ecell','E-Cell DTU'],['assets','ASSETS DTU'],['dcg','DTU Consulting Group']].map(([l,n])=>`<span class="it"><div class="logo"><img src="logos/${l}.png" alt=""></div>${n}</span>`).join('');
+document.getElementById('logos').innerHTML=S.filter(s=>s.lg&&s.k!=='Project').map(s=>`<button type="button" class="it" data-s="${s.id}" tabindex="-1" style="background:none;border:0">${lg(s)}${s.org.split(',')[0]}</button>`).join('');
 /* ticker */
 document.getElementById('tick').innerHTML=["Case Union 4.0 <em>winner</em>","Elevate 2026 <em>winner</em>","The Budget Room <em>1st</em>","BLINDCASE <em>1st</em>","SIH 2026 <em>finalist</em>","DeCyber <em>2nd</em>","Inverto <em>2nd</em>","CaseQuest <em>top 5</em>","Productathon <em>top 5</em>","Marksense <em>3rd</em>"].map(x=>`<span class="it">${x}</span>`).join('');
 /* ventures side */
@@ -300,7 +303,7 @@ const card=(s,cls='')=>`<button class="card rv tilt ${cls}" data-tilt="5" data-s
 document.getElementById('vside').innerHTML=['sentix','creatorscrew','finfreex'].map((i,n)=>card(by[i],'d'+(n+1))).join('');
 /* highlights rail */
 const hl=['caseunion','elevate','budgetroom','sih26','blindcase','google','parliament','decyber'].map(id=>W.find(w=>w.id===id));
-document.getElementById('rail').innerHTML=hl.map(w=>`<button class="wcard" type="button" data-w="${w.id}" data-cur="view"><div class="im"><img src="${w.ph[0]}" alt="${w.title}" loading="lazy"><span class="tb">${w.t}</span><div class="cap"><h3>${w.title}</h3><span>${w.org} · ${w.date}</span></div></div></button>`).join('')+`<div class="wcard end"><a href="wins.html">See all<br>20 wins →</a></div>`;
+document.getElementById('rail').innerHTML=hl.map(w=>`<button class="wcard" type="button" data-w="${w.id}" data-cur="view"><div class="im"><img src="${w.ph[0]}" alt="${w.title}" loading="lazy"><span class="tb">${w.t}</span><div class="cap">${w.lg?`<span class="lgs" style="margin-bottom:12px"><img src="logos/${w.lg}.png" alt=""></span>`:''}<h3>${w.title}</h3><span>${w.org} · ${w.date}</span></div></div></button>`).join('')+`<div class="wcard end"><a href="wins.html">See all<br>20 wins →</a></div>`;
 /* experience */
 const ex=['phoebe','pw','google','zyber','hypotenuse','gyaane','hungeraid','kind','zuno','woohl','rendezvous'];const cats=['All','Marketing','Research','Consulting','Product'];let cur='All';
 const fl=document.getElementById('filt'),xl=document.getElementById('xl');

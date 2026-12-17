@@ -18,7 +18,7 @@ document.body.insertAdjacentHTML('afterbegin',`
 <div class="prog" id="prog"></div>
 <div class="cur" aria-hidden="true"><span>VIEW</span></div><div class="cur-dot" aria-hidden="true"></div>
 <header class="nav" id="nav">
- <a class="brand" href="index.html" aria-label="Vansh Malik, home"><span class="m">VM</span><span class="n">Vansh Malik<small>New Delhi · DTU</small></span></a>
+ <a class="brand" href="index.html" aria-label="Vansh Malik, home"><span class="m"><img src="img/avatar.jpg" alt=""></span><span class="n">Vansh Malik<small>New Delhi · DTU</small></span></a>
  <nav class="links" aria-label="Pages">${NAV.map(([h,t,k,n])=>`<a href="${h}" class="${k===page?'on':''}"${k===page?' aria-current="page"':''}>${t}${n?`<sup>${n}</sup>`:''}</a>`).join('')}</nav>
  <a class="cta-s" href="index.html#contact"><i></i>Available for work</a>
  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
@@ -133,11 +133,11 @@ const R={
   ${s.skills?`<h5>Skills in this story</h5><div class="tg">${s.skills.map(x=>`<span>${x}</span>`).join('')}</div>`:''}
   <div class="lk">${(s.links||[]).map(([x,u])=>`<a href="${u}" target="_blank" rel="noopener">${x} ↗</a>`).join('')}${cs.map(c=>relBtn('c',c.id)).join('')}${ws.map(w=>relBtn('w',w.id)).join('')}</div></div>`},
  w:id=>{const w=wby[id];const cs=certsFor('w',id);
-  return `${viewer(w.ph)}<div class="whead"><span class="tbadge">✦ ${w.t}${w.t!==w.cat?` · ${w.cat}`:''}</span><h2 id="dt">${w.title}</h2><div class="org">${w.org} · ${w.date}${w.team?` · ${w.team}`:''}</div>${w.prize||w.partner?`<div class="org mono" style="color:var(--lime);margin-top:12px">${[w.prize,w.partner].filter(Boolean).join(' · ')}</div>`:''}<p class="sub">${w.sub}</p></div>
+  return `${viewer(w.ph)}<div class="whead"><div class="wtop">${w.lg?`<div class="logo"><img src="logos/${w.lg}.png" alt=""></div>`:''}<span class="tbadge">✦ ${w.t}${w.t!==w.cat?` · ${w.cat}`:''}</span></div><h2 id="dt">${w.title}</h2><div class="org">${w.org} · ${w.date}${w.team?` · ${w.team}`:''}</div>${w.prize||w.partner?`<div class="org mono" style="color:var(--lime);margin-top:12px">${[w.prize,w.partner].filter(Boolean).join(' · ')}</div>`:''}<p class="sub">${w.sub}</p></div>
   <div class="sto">${keys(w.keys)}${chap('The story',w.story)}<div class="lk">${w.story_id?relBtn('s',w.story_id):''}${cs.map(c=>relBtn('c',c.id)).join('')}</div></div>`},
  c:id=>{const c=cby[id];
   return `<div class="mv" style="aspect-ratio:${c.tall?'3/4':'4/3'}"><div class="bg" style="background-image:url('${c.img}')"></div><img src="${c.img}" alt="${esc(c.t)} from ${esc(c.iss)}" class="on"></div>
-  <div class="whead"><span class="tbadge">✦ ${c.cat}</span><h2 id="dt">${c.t}</h2><div class="org">${c.iss} · ${c.date}</div></div>
+  <div class="whead"><div class="wtop">${c.lg?`<div class="logo"><img src="logos/${c.lg}.png" alt=""></div>`:''}<span class="tbadge">✦ ${c.cat}</span></div><h2 id="dt">${c.t}</h2><div class="org">${c.iss} · ${c.date}</div></div>
   <div class="sto">${chap('The story behind it',[c.s])}${c.code?`<p class="mono" style="color:var(--mute)">Certificate code · ${c.code}</p>`:''}
   <div class="lk">${c.v?`<a href="${c.v}" target="_blank" rel="noopener">Verify ↗</a>`:''}${c.pdf?`<a class="o" href="${c.pdf}" target="_blank" rel="noopener">Open PDF ↗</a>`:''}<a class="o" href="${c.img}" target="_blank" rel="noopener">Full size ↗</a>${c.story_id?relBtn('s',c.story_id):''}${c.win?relBtn('w',c.win):''}</div></div>`}
 };

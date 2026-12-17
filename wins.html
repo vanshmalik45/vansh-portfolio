@@ -7,7 +7,8 @@
 <meta name="description" content="The hall of wins: Case Union 4.0 national winner, Elevate 2026 winner, The Budget Room, BLINDCASE, Smart India Hackathon 2026 finalist and more. Every win with its photos and its story.">
 <meta property="og:image" content="img/wins/case-union-team.jpg">
 <meta name="theme-color" content="#05060d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23d7ff3d'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%2305060d'%3EVM%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="img/avatar.jpg">
+<link rel="apple-touch-icon" href="img/avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -92,7 +93,7 @@
    <div class="cheque rv d4"><small>Winner's cheque</small>₹25,000</div>
   </div>
   <div>
-   <span class="mono lime rv">12 Dec 2026 · Masters' Union, Gurugram</span>
+   <div class="rv" style="display:flex;gap:10px;margin-bottom:18px"><span class="lgs" style="width:52px;height:52px;border-radius:14px"><img src="logos/mastersunion.png" alt="Masters' Union"></span><span class="lgs" style="width:52px;height:52px;border-radius:14px"><img src="logos/aerostar.png" alt="Aerostar Helmets"></span></div><span class="mono lime rv">12 Dec 2026 · Masters' Union, Gurugram</span>
    <h2 data-split>Case Union <i class="s grad">4.0</i></h2>
    <div class="org rv">National Business Case Competition · Case partner: Aerostar Helmets · Hosted by The Marketing Society</div>
    <p class="d rv">A real brief from a real helmet brand, teams from across India, and a jury in Gurugram. We built the strategy, defended every number, and walked out as national winners.</p>
@@ -121,8 +122,8 @@ const cats=['All','Winner','Podium','Finalist','Recognition','Moments'];
 document.getElementById('tick').innerHTML=L.filter(w=>w.cat!=='Moments').map(w=>`<span class="it">${w.title} <em>${w.t.toLowerCase()}</em></span>`).join('');
 const gal=document.getElementById('gal');
 gal.innerHTML=L.map((w,i)=>{const n=String(i+1).padStart(2,'0');
- if(w.ph&&w.ph.length)return `<button class="gi rv tilt" data-tilt="6" data-cat="${w.cat}" data-w="${w.id}" data-cur="view" type="button"><div class="im"><img src="${w.ph[0]}" alt="${w.title}" loading="lazy"></div><span class="rk">${w.t}</span><span class="n">${n} · ${w.ph.length} photo${w.ph.length>1?'s':''}</span><div class="cap"><h3>${w.title}</h3><span class="o">${w.org} · ${w.date}</span>${w.prize?`<span class="ct">${w.prize}</span>`:''}</div></button>`;
- return `<button class="gi ty rv tilt" data-tilt="6" data-cat="${w.cat}" data-w="${w.id}" type="button" style="--tc:${TC[w.cat]}"><span class="rk">${w.cat}</span><span class="n">${n}</span><div class="big">${w.t}</div><div class="cap"><h3>${w.title}</h3><span class="o">${w.org} · ${w.date}</span><div class="sub">${w.sub}</div></div></button>`}).join('');
+ if(w.ph&&w.ph.length)return `<button class="gi rv tilt" data-tilt="6" data-cat="${w.cat}" data-w="${w.id}" data-cur="view" type="button"><div class="im"><img src="${w.ph[0]}" alt="${w.title}" loading="lazy"></div><span class="rk">${w.t}</span><span class="n">${n} · ${w.ph.length} photo${w.ph.length>1?'s':''}</span><div class="cap">${w.lg?`<span class="lgs" style="margin-bottom:12px"><img src="logos/${w.lg}.png" alt=""></span>`:''}<h3>${w.title}</h3><span class="o">${w.org} · ${w.date}</span>${w.prize?`<span class="ct">${w.prize}</span>`:''}</div></button>`;
+ return `<button class="gi ty rv tilt" data-tilt="6" data-cat="${w.cat}" data-w="${w.id}" type="button" style="--tc:${TC[w.cat]}"><span class="rk">${w.cat}</span>${w.lg?`<span class="lgs" style="position:absolute;right:20px;top:20px"><img src="logos/${w.lg}.png" alt=""></span>`:`<span class="n">${n}</span>`}<div class="big">${w.t}</div><div class="cap"><h3>${w.title}</h3><span class="o">${w.org} · ${w.date}</span><div class="sub">${w.sub}</div></div></button>`}).join('');
 const fl=document.getElementById('filt');let cur='All';
 const draw=()=>{fl.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-f="${c}">${c}<sup>${c==='All'?L.length:L.filter(w=>w.cat===c).length}</sup></button>`).join('');
  gal.querySelectorAll('.gi').forEach(g=>{g.hidden=!(cur==='All'||g.dataset.cat===cur);g.classList.add('in')});document.getElementById('empty').style.display=gal.querySelector('.gi:not([hidden])')?'none':'block'};

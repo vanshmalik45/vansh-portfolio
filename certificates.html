@@ -7,7 +7,8 @@
 <meta name="description" content="Vansh Malik's certificate collection: Google Student Ambassador recognition, Zyber, Hypotenuse Analytics, competition certificates and AI coursework, each with the story behind it.">
 <meta property="og:image" content="img/wins/google-recognition.jpg">
 <meta name="theme-color" content="#05060d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%235fe3ea'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%2305060d'%3EVM%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="img/avatar.jpg">
+<link rel="apple-touch-icon" href="img/avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -103,7 +104,7 @@ const CC={Recognition:'#ff8fab',Competition:'#d7ff3d',Learning:'#5fe3ea'};
 const D={Recognition:'Letters, recognitions and internship certificates from the people I worked with.',Competition:'Finals, podiums and hackathons, on paper.',Learning:'Coursework in AI, machine learning and data, and where each one led.'};
 const cats=['All','Recognition','Competition','Learning'];
 document.getElementById('cnt').innerHTML=cats.slice(1).map(c=>`<div><b data-count="${C.filter(x=>x.cat===c).length}" style="color:${CC[c]}">0</b><span class="mono">${c}</span></div>`).join('');
-const card=(c,i)=>`<button class="cc rv tilt d${i%3}" data-tilt="5" data-cat="${c.cat}" data-c="${c.id}" data-cur="view" type="button" style="--cc:${CC[c.cat]}"><div class="pic"><img src="${c.img.startsWith('certificates/')?c.img.replace('certificates/','certificates/thumbs/'):c.img}" alt="${c.t}, ${c.iss}" loading="lazy"></div><div class="bd"><div class="tp mono"><span class="cat">${c.cat}</span><span class="dt">${c.date}</span></div><h3>${c.t}</h3><div class="is">${c.iss}</div><p class="ex">${c.s}</p><div class="ft2"><span class="${c.v?'v':''}">${c.v?'✓ Verifiable':c.pdf?'PDF available':'Story inside'}</span><span class="ar">→</span></div></div></button>`;
+const card=(c,i)=>`<button class="cc rv tilt d${i%3}" data-tilt="5" data-cat="${c.cat}" data-c="${c.id}" data-cur="view" type="button" style="--cc:${CC[c.cat]}"><div class="pic"><img src="${c.img.startsWith('certificates/')?c.img.replace('certificates/','certificates/thumbs/'):c.img}" alt="${c.t}, ${c.iss}" loading="lazy"></div><div class="bd"><div class="tp mono"><span class="cat">${c.cat}</span><span class="dt">${c.date}</span></div><h3>${c.t}</h3><div class="is" style="display:flex;align-items:center;gap:10px">${c.lg?`<span class="lgs" style="width:28px;height:28px;border-radius:7px"><img src="logos/${c.lg}.png" alt=""></span>`:''}<span>${c.iss}</span></div><p class="ex">${c.s}</p><div class="ft2"><span class="${c.v?'v':''}">${c.v?'✓ Verifiable':c.pdf?'PDF available':'Story inside'}</span><span class="ar">→</span></div></div></button>`;
 const cg=document.getElementById('cg');let cur='All';
 const draw=()=>{const groups=cur==='All'?cats.slice(1):[cur];
  cg.innerHTML=groups.map(g=>{const l=C.filter(x=>x.cat===g);return `<div class="sec-t"><h3 style="color:${CC[g]}">${g}</h3><span class="mono">${String(l.length).padStart(2,'0')} · ${D[g]}</span></div><div class="cg" data-group>${l.map(card).join('')}</div>`}).join('');
