@@ -1,4 +1,3 @@
-/* Shared behaviour for every page: chrome, motion, star fields, and the story panel. */
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -9,11 +8,9 @@ const wby=Object.fromEntries(W.map(w=>[w.id,w]));
 const cby=Object.fromEntries(C.map(c=>[c.id,c]));
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 window.VM={by,wby,cby,$,$$,RM,esc,lastScroll:0};
-/* one rAF per frame for every scroll-driven effect */
 const SF=[];let sq=false;const runS=()=>{sq=false;SF.forEach(f=>f())};const reqS=()=>{if(!sq){sq=true;requestAnimationFrame(runS)}};
 addEventListener('scroll',()=>{window.VM.lastScroll=performance.now();reqS()},{passive:true});addEventListener('resize',reqS);window.VM.onScroll=f=>{SF.push(f);reqS()};
 
-/* ---------- chrome: nav, menu, curtain, cursor, progress ---------- */
 const NAV=[['index.html','Home','home'],['story.html','Story','story',T.length],['wins.html','Wins','wins',W.length],['certificates.html','Certificates','certs',C.length]];
 document.body.insertAdjacentHTML('afterbegin',`
 <div class="loader" aria-hidden="true"><div class="ln mono"><span>Vansh Malik</span><span>Portfolio · ${new Date().getFullYear()}</span></div><div><div class="big"><span id="ldn">00</span><em class="mono" style="font-size:13px;color:var(--mute)">Founder · Marketer · Engineer</em></div><div class="bar"><i id="ldb"></i></div></div></div>
@@ -28,7 +25,6 @@ document.body.insertAdjacentHTML('afterbegin',`
 </header>
 <div class="mmenu" id="mmenu">${NAV.map(([h,t,k,n],i)=>`<a href="${h}"><small>0${i+1}</small>${t}</a>`).join('')}<a href="index.html#contact"><small>05</small>Contact</a><div class="foot">vansh88a@gmail.com · New Delhi</div></div>`);
 
-/* loader: once per session */
 const ld=$('.loader');
 if(sessionStorage.getItem('vm-seen')||RM){ld.remove()}else{
  sessionStorage.setItem('vm-seen','1');let n=0;const t0=performance.now(),D=1500;
@@ -37,25 +33,21 @@ if(sessionStorage.getItem('vm-seen')||RM){ld.remove()}else{
  requestAnimationFrame(tick)}
 if(!document.querySelector('.loader'))requestAnimationFrame(()=>document.dispatchEvent(new Event('vm:ready')));
 
-/* page transitions */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||RM)return;const h=a.getAttribute('href');
  if(a.target||e.metaKey||e.ctrlKey||e.shiftKey||/^(https?:|mailto:|tel:|#)/.test(h)||a.hasAttribute('download'))return;
  const u=new URL(h,location.href);if(u.pathname===location.pathname)return;
  e.preventDefault();$('.curtain').classList.add('in');setTimeout(()=>location.href=h,600)});
 window.addEventListener('pageshow',e=>{if(e.persisted)$('.curtain').classList.remove('in')});
 
-/* menu */
 const bg=$('#burger');bg.addEventListener('click',()=>{const o=document.documentElement.classList.toggle('menu-open');bg.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
 $$('#mmenu a').forEach(a=>a.addEventListener('click',()=>{document.documentElement.classList.remove('menu-open');document.body.style.overflow=''}));
 
-/* nav state + progress */
 const nav=$('#nav'),prog=$('#prog');let ly=0;
 const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
  prog.style.transform=`scaleX(${h>0?y/h:0})`;nav.classList.toggle('solid',y>40);
  const hd=y>ly&&y>400&&!document.documentElement.classList.contains('menu-open');if(Math.abs(y-ly)>2){nav.classList.toggle('hide',hd);document.documentElement.classList.toggle('nav-hidden',hd)}ly=y};
 window.VM.onScroll(onScroll);
 
-/* cursor */
 if(FINE&&!RM){document.documentElement.classList.add('has-cur');
  const c=$('.cur'),d=$('.cur-dot');let mx=-100,my=-100,cx=-100,cy=-100;
  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;d.style.transform=`translate3d(${mx}px,${my}px,0)`},{passive:true});
@@ -65,43 +57,34 @@ if(FINE&&!RM){document.documentElement.classList.add('has-cur');
   c.classList.toggle('view',!!v);c.classList.toggle('hov',!v&&!!h);if(v)c.querySelector('span').textContent=v.dataset.curText||'VIEW'});
  document.addEventListener('mouseleave',()=>{mx=my=-100})}
 
-/* ---------- motion primitives ---------- */
-/* split headings into words */
 $$('[data-split]').forEach(el=>{
  const walk=n=>{[...n.childNodes].forEach(ch=>{if(ch.nodeType===3){const f=document.createDocumentFragment();ch.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(' ');return}const o=document.createElement('span');o.className='w';const i=document.createElement('span');i.textContent=w;o.append(i);f.append(o)});ch.replaceWith(f)}else if(ch.nodeType===1&&!ch.classList.contains('w'))walk(ch)})};
  walk(el);el.classList.add('split');$$('.w>span',el).forEach((s,i)=>s.style.transitionDelay=(i*.06+(+el.dataset.delay||0))+'s')});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;[t,...(t._clips||[])].forEach(x=>x.classList.add('in'));io.unobserve(t)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
-/* clip-path hides an element from the observer, so a .clip is watched through its parent */
 window.VM.observe=root=>$$('.rv,.split,.clip',root||document).forEach(el=>{if(el.classList.contains('in'))return;
  if(el.classList.contains('clip')){const p=el.parentElement;(p._clips=p._clips||[]).push(el);io.observe(p)}else io.observe(el)});
 const start=()=>window.VM.observe();
 document.addEventListener('vm:ready',start,{once:true});
 
-/* counters */
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,end=parseFloat(el.dataset.count),pre=el.dataset.pre||'',suf=el.dataset.suf||'',dec=(el.dataset.count.split('.')[1]||'').length;
  if(RM){el.textContent=pre+end+suf;return}const t0=performance.now(),D=1800;const f=t=>{const p=Math.min(1,(t-t0)/D),v=end*(1-Math.pow(1-p,4));el.textContent=pre+v.toFixed(dec)+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});
 window.VM.counters=root=>$$('[data-count]',root||document).forEach(el=>cio.observe(el));window.VM.counters();
 
-/* magnetic */
 window.VM.magnet=root=>{if(!FINE||RM)return;$$('[data-mag]',root||document).forEach(el=>{if(el._mag)return;el._mag=1;const k=+el.dataset.mag||.3;
  el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*k}px,${(e.clientY-r.top-r.height/2)*k}px)`});
  el.addEventListener('mouseleave',()=>{el.style.transition='transform .6s cubic-bezier(.16,1,.3,1)';el.style.transform='';setTimeout(()=>el.style.transition='',600)})})};window.VM.magnet();
 
-/* 3D tilt */
 window.VM.tilt=root=>{if(!FINE||RM)return;$$('.tilt',root||document).forEach(el=>{if(el._t)return;el._t=1;const m=+el.dataset.tilt||8;if(!el.querySelector('.glare'))el.insertAdjacentHTML('beforeend','<span class="glare"></span>');
  let r,pend=0,ev;el.addEventListener('mouseenter',()=>{r=el.getBoundingClientRect();el.style.willChange='transform'});el.addEventListener('mousemove',e=>{ev=e;if(pend)return;pend=requestAnimationFrame(()=>{pend=0;if(!r)r=el.getBoundingClientRect();const x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;el.style.transition='transform .12s';el.style.transform=`perspective(900px) rotateX(${(.5-y)*m}deg) rotateY(${(x-.5)*m}deg)`;el.style.setProperty('--gx',x*100+'%');el.style.setProperty('--gy',y*100+'%')})});
  el.addEventListener('mouseleave',()=>{r=null;el.style.transition='';el.style.transform='';el.style.willChange=''})})};window.VM.tilt();
 
-/* marquee: duplicate track for a seamless loop */
 $$('.mq').forEach(m=>{const t=m.querySelector('.tr');if(t){const c=t.cloneNode(true);c.setAttribute('aria-hidden','true');m.append(c)}});
 
-/* velocity skew on tickers */
 if(!RM){const tks=$$('.ticker');if(tks.length){let last=scrollY,v=0,on=false;
  const sk=()=>{const y=scrollY;v+=((y-last)-v)*.15;last=y;const s=Math.max(-7,Math.min(7,v*.22));tks.forEach(k=>k.style.transform=(k.classList.contains('alt')?'rotate(-2deg) scale(1.04) ':'')+`skewX(${(-s).toFixed(2)}deg)`);
   if(Math.abs(v)>.05)requestAnimationFrame(sk);else{on=false;v=0}};
  addEventListener('scroll',()=>{if(!on){on=true;last=scrollY;requestAnimationFrame(sk)}},{passive:true})}}
 
-/* ---------- star field canvas ---------- */
 window.VM.stars=(cv,o={})=>{if(!cv)return;const ctx=cv.getContext('2d',{alpha:true});let W2,H2,P=[],dpr=1,mx=-999,my=-999,vis=false,raf=0,lt=0;
  const N=o.n||140,link=o.link!==false,col=o.col||'200,206,255';
  const size=()=>{const r=cv.getBoundingClientRect();W2=r.width;H2=r.height;cv.width=W2*dpr;cv.height=H2*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -120,7 +103,6 @@ window.VM.stars=(cv,o={})=>{if(!cv)return;const ctx=cv.getContext('2d',{alpha:tr
  };if(RM){vis=true;requestAnimationFrame(draw);setTimeout(()=>vis=false,100)}};
 $$('canvas[data-stars]').forEach(c=>window.VM.stars(c,{n:+c.dataset.stars||140}));
 
-/* ---------- story panel ---------- */
 const PAL={Venture:["#8f9cff","#1d2470"],Marketing:["#ff8fab","#4a1838"],Research:["#5fd3da","#0d3442"],Consulting:["#6ee0a8","#0f3a2c"],Product:["#c3a2ff","#2e1858"],Project:["#8fb4ff","#0f2050"],Leadership:["#c8ceff","#232a72"]};
 const lg=s=>s.lg?`<div class="logo"><img src="logos/${s.lg}.png" alt=""></div>`:`<div class="logo"><span>${s.mono||'·'}</span></div>`;
 window.VM.logo=lg;
@@ -180,7 +162,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.documentEl
 const fromHash=()=>{const m=location.hash.match(/^#([swc])-(.+)$/);if(m&&ok(m[1],m[2]))show(m[1],m[2]);else if(location.hash&&by[location.hash.slice(1)])show('s',location.hash.slice(1))};
 addEventListener('hashchange',fromHash);document.addEventListener('vm:ready',()=>setTimeout(fromHash,50),{once:true});
 
-/* ---------- shared contact footer ---------- */
 const ft=$('#contact');if(ft){ft.innerHTML=`<canvas data-stars="160" aria-hidden="true"></canvas><div class="lab mono">Contact</div>
  <h2 data-split>Let's build <i class="s grad">something remarkable.</i></h2>
  <p class="rv">Open to internships, consulting projects, partnerships and AI automation work. I reply to every message.</p>
@@ -191,7 +172,6 @@ const ft=$('#contact');if(ft){ft.innerHTML=`<canvas data-stars="160" aria-hidden
  const sp=$('[data-split]',ft);sp&&sp.querySelectorAll&&0;
  const cp=$('#cp');cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('vansh88a@gmail.com');cp.textContent='Copied ✓'}catch(e){cp.textContent='vansh88a@gmail.com'}setTimeout(()=>cp.textContent='Copy email',2500)});
  const clk=$('#clk');const tick=()=>{clk.textContent='New Delhi · '+new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})+' IST'};tick();setInterval(tick,20000);
- /* split the injected heading too */
  const h=$('h2',ft);const words=[];h.childNodes.forEach(n=>words.push(n));
  const wrap=el=>{[...el.childNodes].forEach(ch=>{if(ch.nodeType===3){const f=document.createDocumentFragment();ch.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(' ');return}const o=document.createElement('span');o.className='w';const i=document.createElement('span');i.textContent=w;o.append(i);f.append(o)});ch.replaceWith(f)}else if(ch.nodeType===1)wrap(ch)})};
  wrap(h);h.classList.add('split');$$('.w>span',h).forEach((s,i)=>s.style.transitionDelay=i*.07+'s');window.VM.magnet(ft)}

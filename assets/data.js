@@ -1,4 +1,3 @@
-/* Content for the whole site: stories, wins, certificates, timeline. Edit here to update the portfolio. */
 const KP={Venture:["#8f9cff","#1d2470","#3341d6","#9aa6ff"],Marketing:["#ff8fab","#4a1838","#c2255c","#ff9fbb"],Research:["#5fd3da","#0d3442","#0e7c86","#6fdde4"],Consulting:["#6ee0a8","#0f3a2c","#0f7a4c","#7ee8b4"],Product:["#c3a2ff","#2e1858","#6c3fd1","#c9adff"],Project:["#8fb4ff","#0f2050","#2456c9","#9cc0ff"],Leadership:["#c8ceff","#232a72","#3341d6","#b4bcff"]};
 const kindOf=k=>KP[k]?k:'Leadership';
 const L=n=>`<div class="logo"><img src="logos/${n}.png" alt=""></div>`;
@@ -131,7 +130,6 @@ const S=[
   c:["Zepto's IPO puts India's quick commerce story in front of public market investors."],r:["With ASSETS DTU, I wrote an equity research report on the Zepto IPO, analysing the company ahead of its listing."],i:["A second published IPO report alongside our work on Jio Platforms."],skills:["Equity Research","Financial Analysis"]}
 ];
 
-/* extra stories */
 S.push(
  {id:"swiggy",lg:"swiggy",org:"Campus Occasions for Swiggy",role:"Product prototype · Food for Thought 2.0",d:"Team Fooddiee · with Keshav Raj",k:"Project",sub:"Campus Occasions, plus a Wrapped every student wants to share.",
   c:["Campus food demand is lumpy. Fest stalls, freshers' nights, hackathons and late-night exam cravings all spike at once, and organisers still coordinate bulk orders over anxious phone calls."],
@@ -142,7 +140,6 @@ S.push(
   links:[["Open the live prototype","https://curious-gaufre-730751.netlify.app/"]]}
 );
 
-/* ---------- WINS: the gallery ---------- */
 const W=[
  {id:"caseunion",lg:"mastersunion",t:"Winner",cat:"Winner",title:"Case Union 4.0",org:"Masters' Union, Gurugram",date:"12 Dec 2026",prize:"₹25,000",partner:"Case partner: Aerostar Helmets",
   ph:["img/wins/case-union-frame.jpg","img/wins/case-union-trio.jpg","img/wins/case-union-team.jpg"],
@@ -188,7 +185,6 @@ const W=[
  {id:"etai",lg:"et",t:"Hackathon",cat:"Moments",title:"ET AI Hackathon 2.0",org:"The Economic Times",date:"26 Aug 2026",ph:["certificates/et-ai-hackathon.jpg"],sub:"Competing among India's leading AI builders.",story:["The Economic Times' AI Hackathon 2.0, themed \"Think AI. Build with GenAI.\" I competed among some of the country's leading AI builders and was recognised for the solution we built and delivered."]}
 ];
 
-/* ---------- CERTIFICATES: the collection ---------- */
 const C=[
  {id:"google-gsa",lg:"google",cat:"Recognition",t:"Certificate of Recognition",iss:"Google Student Ambassador Program 2026",date:"4 Nov 2026",img:"img/wins/google-recognition.jpg",story_id:"google",
   s:"Awarded for completing Semester 1 with outstanding performance and exceptional contribution as a Google Student Ambassador. Behind it: AI workshops across DTU and 500+ students onboarded to AI tools."},
@@ -236,7 +232,6 @@ const C=[
   s:"My first certificate: machine learning with TensorFlow in Python, completed the summer before I started at DTU."}
 ];
 
-/* ---------- STORY: the timeline ---------- */
 const T=[
  ["2025","Jun","The first certificate","TensorFlow in Python, then TensorFlow and Keras, generative AI and R. A summer of learning before DTU began.",{c:"tf"}],
  ["2025","Aug","Delhi Technological University","Started B.Tech in Mechanical Engineering. Joined Team Raftaar as a mechatronics engineer and Team Udipi.",{s:"raftaar"}],

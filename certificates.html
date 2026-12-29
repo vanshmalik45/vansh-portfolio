@@ -24,7 +24,6 @@
 .fan{animation:bob 7s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-14px)}}
 @media(max-width:820px){.fan{opacity:.3;top:100px}}
 
-/* spotlight */
 .spot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
 .frame{position:relative;padding:clamp(14px,2vw,26px);background:linear-gradient(145deg,#1a1e44,#0b0d22);border-radius:26px;border:1px solid var(--line2);box-shadow:0 50px 120px -30px rgba(80,100,255,.45)}
 .frame img{border-radius:12px;width:100%}
@@ -34,7 +33,6 @@
 .spot p.d{color:#d6d8f2;font-size:18px;max-width:46ch;margin:0 0 28px}
 @media(max-width:900px){.spot{grid-template-columns:1fr}.frame .seal{right:-8px;top:-14px;width:76px;height:76px}}
 
-/* grid */
 .cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
 .cc{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:14px;overflow:hidden;isolation:isolate;transition:border-color .4s}
 .cc[hidden]{display:none}
